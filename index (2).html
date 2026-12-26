@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<!-- Article Library 14.0 | Obsidian Editorial Design; preserves Science Universe and Supabase publishing -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Article Library 14.0 — Obsidian Editorial Science Platform</title>
+  <meta name="theme-color" content="#080b12" />
+  <meta name="description" content="A personal library of scientific and educational articles." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #f5ede2; --bg-sand: #eadbc8; --bg-terracotta: #c88d73;
+      --bg-amber: #dfb485; --ink-primary: #241d19; --ink-secondary: #584a42;
+      --ink-muted: #76665d; --glass-bg: rgba(255,250,244,.62);
+      --glass-bg-strong: rgba(255,252,248,.84); --glass-border: rgba(255,255,255,.72);
+      --glass-hairline: rgba(66,46,36,.14); --accent-terracotta: #a75c40;
+      --accent-amber: #b37338; --shadow-soft: 0 18px 44px rgba(58,37,26,.10);
+      --shadow-card: 0 10px 28px rgba(58,37,26,.08); --radius-xl: 28px;
+      --radius-lg: 20px; --radius-md: 14px; --radius-pill: 999px;
+      --font-serif: "Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif;
+      --font-sans: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;font-family:var(--font-sans);color:var(--ink-primary);
+      background:radial-gradient(circle at 12% 10%,rgba(235,198,158,.75),transparent 45%),
+      radial-gradient(circle at 88% 18%,rgba(206,139,111,.42),transparent 48%),
+      radial-gradient(circle at 75% 86%,rgba(226,185,136,.58),transparent 52%),
+      linear-gradient(155deg,var(--bg-cream) 0%,var(--bg-sand) 52%,#e3ccb4 100%);
+      overflow-x:hidden;line-height:1.65;-webkit-font-smoothing:antialiased}
+    .ambient-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+    .bokeh{position:absolute;border-radius:50%;filter:blur(56px);opacity:.44;will-change:transform}
+    .bokeh--one{width:440px;height:440px;top:-90px;left:-80px;background:radial-gradient(circle,rgba(242,205,161,.9),rgba(200,141,115,.15));animation:driftA 26s ease-in-out infinite alternate}
+    .bokeh--two{width:520px;height:520px;top:22%;right:-140px;background:radial-gradient(circle,rgba(200,141,115,.52),rgba(223,180,133,.08));animation:driftB 32s ease-in-out infinite alternate}
+    .bokeh--three{width:380px;height:380px;bottom:-110px;left:24%;background:radial-gradient(circle,rgba(228,186,132,.65),rgba(245,237,226,0));animation:driftC 29s ease-in-out infinite alternate}
+    @keyframes driftA{0%{transform:translate(0,0) scale(1)}100%{transform:translate(65px,48px) scale(1.08)}}
+    @keyframes driftB{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-70px,55px) scale(.95)}}
+    @keyframes driftC{0%{transform:translate(0,0) scale(1)}100%{transform:translate(55px,-45px) scale(1.06)}}
+    @media(prefers-reduced-motion:reduce){.bokeh{animation:none}*{transition-duration:.01ms!important}}
+    .page-shell{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:28px 22px 84px}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:34px;flex-wrap:wrap}
+    .brand-badge{display:inline-flex;align-items:center;gap:12px;padding:8px 16px 8px 10px;border-radius:var(--radius-pill);background:var(--glass-bg);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--glass-border);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),var(--shadow-card);color:var(--ink-primary);text-decoration:none;font-size:.9rem;font-weight:600;letter-spacing:.01em}
+    .glass-icon{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(200,141,115,.25));border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 2px rgba(255,255,255,.9);color:var(--accent-terracotta);flex-shrink:0}
+    .glass-icon svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .lang-switcher{display:inline-flex;align-items:center;padding:4px;border-radius:var(--radius-pill);background:var(--glass-bg);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--glass-border);box-shadow:inset 0 1px 0 rgba(255,255,255,.78),var(--shadow-card)}
+    .lang-btn{appearance:none;border:0;background:transparent;color:var(--ink-secondary);font-family:var(--font-sans);font-size:.84rem;font-weight:600;letter-spacing:.06em;padding:7px 14px;border-radius:var(--radius-pill);cursor:pointer;transition:background 220ms ease,color 220ms ease,box-shadow 220ms ease}
+    .lang-btn[aria-pressed=true]{background:linear-gradient(135deg,rgba(255,253,250,.95),rgba(235,206,176,.72));color:var(--ink-primary);box-shadow:0 2px 10px rgba(58,37,26,.12),inset 0 1px 0 #fff}
+    .lang-btn:focus-visible,.nav-pill:focus-visible,.article-card:focus-visible,.close-btn:focus-visible,.back-link:focus-visible{outline:2px solid var(--accent-terracotta);outline-offset:3px}
+    .hero{position:relative;isolation:isolate;overflow:hidden;margin-bottom:34px;padding:36px 34px;border-radius:var(--radius-xl);background:linear-gradient(118deg,rgba(255,253,249,.86) 0%,rgba(246,232,216,.72) 48%,rgba(224,198,177,.66) 100%);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.86);box-shadow:0 24px 58px rgba(70,46,32,.13),inset 0 1px 0 rgba(255,255,255,.96)}
+    .hero::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 82% 16%,rgba(255,255,255,.72),transparent 34%),radial-gradient(ellipse at 8% 100%,rgba(185,126,91,.13),transparent 42%),linear-gradient(135deg,transparent 35%,rgba(255,255,255,.2) 58%,transparent 78%);pointer-events:none}
+    .hero::after{content:"";position:absolute;z-index:-1;right:-55px;top:-95px;width:310px;height:310px;border:1px solid rgba(150,105,79,.12);border-radius:50%;box-shadow:0 0 0 22px rgba(255,255,255,.07),0 0 0 48px rgba(150,105,79,.035);pointer-events:none}
+    .hero-monogram{position:absolute;right:28px;bottom:18px;font-family:var(--font-serif);font-size:clamp(2rem,5vw,3.6rem);font-weight:700;letter-spacing:-.09em;line-height:1;color:rgba(119,78,57,.19);text-shadow:0 1px 0 rgba(255,255,255,.7);user-select:none;pointer-events:none}
+    .mirror-frame{position:relative;display:inline-block;padding:14px 28px;border-radius:20px;background:linear-gradient(125deg,rgba(255,255,255,.76) 0%,rgba(255,245,234,.34) 24%,rgba(213,185,165,.56) 46%,rgba(255,255,255,.86) 54%,rgba(179,145,128,.36) 76%,rgba(255,250,243,.78) 100%);box-shadow:0 10px 26px rgba(64,41,29,.12),inset 0 1.5px 1px rgba(255,255,255,.96),inset 0 -1.5px 2px rgba(96,67,52,.25);margin-bottom:18px}
+    .mirror-frame::before{content:"";position:absolute;inset:3px;border-radius:17px;border:1px solid rgba(255,255,255,.68);background:linear-gradient(180deg,rgba(255,252,247,.64),rgba(244,231,217,.42));pointer-events:none}
+    .mirror-title{position:relative;margin:0;font-family:var(--font-serif);font-size:clamp(2.2rem,5.2vw,3.65rem);font-weight:600;letter-spacing:-.02em;line-height:1.06;background:linear-gradient(135deg,#271d18 0%,#5a3e31 48%,#2a1e18 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero-subtitle{margin:0;max-width:62ch;font-size:1.08rem;color:var(--ink-secondary);line-height:1.65}
+    .inspiration-quote{position:relative;margin:-12px 0 28px;padding:22px 28px 20px 62px;border:1px solid rgba(255,255,255,.82);border-radius:20px;background:rgba(255,250,244,.48);backdrop-filter:blur(15px);box-shadow:var(--shadow-card)}
+    .quote-mark{position:absolute;left:22px;top:10px;font-family:Georgia,serif;font-size:3.6rem;line-height:1;color:rgba(167,92,64,.48)}
+    .inspiration-quote blockquote{margin:0;font-family:var(--font-serif);font-size:clamp(1.02rem,2vw,1.25rem);font-style:italic;line-height:1.55;color:var(--ink-primary)}
+    .quote-author{margin-top:9px;text-align:right;font-size:.83rem;font-weight:700;letter-spacing:.04em;color:var(--accent-terracotta)}
+    .category-nav{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+    .nav-pill{appearance:none;display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border-radius:var(--radius-pill);background:var(--glass-bg);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--glass-border);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),var(--shadow-card);color:var(--ink-secondary);font-family:var(--font-sans);font-size:.94rem;font-weight:600;cursor:pointer;transition:transform 200ms ease,background 220ms ease,color 220ms ease,border-color 220ms ease}
+    .nav-pill:hover{transform:translateY(-1px);background:var(--glass-bg-strong);color:var(--ink-primary)}
+    .nav-pill[aria-pressed=true]{background:linear-gradient(135deg,rgba(167,92,64,.92),rgba(133,72,49,.95));color:#fffaf5;border-color:rgba(255,240,228,.55);box-shadow:0 10px 24px rgba(128,69,46,.24),inset 0 1px 0 rgba(255,255,255,.35)}
+    .nav-pill .pill-count{font-size:.78rem;padding:2px 8px;border-radius:var(--radius-pill);background:rgba(36,29,25,.08);color:inherit}
+    .nav-pill[aria-pressed=true] .pill-count{background:rgba(255,250,245,.22)}
+    .section-bar{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:18px;padding:0 4px}
+    .section-title{margin:0;font-family:var(--font-serif);font-size:1.5rem;font-weight:600;color:var(--ink-primary)}
+    .section-meta{font-size:.9rem;color:var(--ink-muted)}
+    .articles-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;opacity:1;transition:opacity 220ms ease,transform 220ms ease}
+    .articles-grid.is-switching{opacity:.35;transform:translateY(6px)}
+    @media(max-width:780px){.articles-grid{grid-template-columns:1fr}.hero{padding:26px 22px}.mirror-frame{padding:11px 20px}}
+    .article-card{appearance:none;width:100%;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:26px;border-radius:var(--radius-lg);background:var(--glass-bg);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--glass-border);box-shadow:var(--shadow-card),inset 0 1px 0 rgba(255,255,255,.82);color:var(--ink-primary);cursor:pointer;transition:transform 240ms ease,background 240ms ease,box-shadow 240ms ease}
+    .article-card:hover{transform:translateY(-3px);background:var(--glass-bg-strong);box-shadow:var(--shadow-soft),inset 0 1px 0 rgba(255,255,255,.95)}
+    .card-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .card-cat{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-terracotta)}
+    .card-readtime{font-size:.83rem;color:var(--ink-muted);white-space:nowrap}
+    .card-title{margin:0;font-family:var(--font-serif);font-size:1.42rem;line-height:1.25;font-weight:600;color:var(--ink-primary)}
+    .card-summary{margin:0;font-size:.98rem;color:var(--ink-secondary);line-height:1.6}
+    .card-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid var(--glass-hairline);font-size:.85rem;color:var(--ink-muted)}
+    .read-cue{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--accent-terracotta)}
+    .reader-backdrop{position:fixed;inset:0;z-index:40;display:flex;justify-content:flex-end;background:rgba(34,22,16,.36);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity 240ms ease,visibility 240ms ease}
+    .reader-backdrop.is-open{opacity:1;visibility:visible}
+    .reader-panel{width:min(760px,100vw);height:100vh;overflow-y:auto;padding:32px clamp(22px,5vw,52px) 72px;background:linear-gradient(180deg,rgba(255,251,246,.96),rgba(246,234,220,.97));backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);border-left:1px solid rgba(255,255,255,.85);box-shadow:-20px 0 60px rgba(38,22,15,.22);transform:translateX(36px);transition:transform 280ms cubic-bezier(.22,1,.36,1)}
+    .reader-backdrop.is-open .reader-panel{transform:translateX(0)}
+    .reader-admin-actions{display:flex;gap:8px;align-items:center;margin-left:auto}.reader-admin-actions button{border:1px solid var(--glass-hairline);border-radius:999px;padding:9px 13px;background:rgba(255,255,255,.72);color:var(--ink-primary);font:inherit;font-size:.88rem;cursor:pointer}.reader-admin-actions .danger{color:#9b3d32;border-color:rgba(155,61,50,.25)}
+    .reader-toolbar{position:sticky;top:-32px;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;margin-bottom:20px;background:linear-gradient(180deg,rgba(255,251,246,.95) 72%,rgba(255,251,246,0))}
+    .back-link,.close-btn{appearance:none;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:var(--radius-pill);border:1px solid var(--glass-hairline);background:rgba(255,255,255,.78);color:var(--ink-primary);font-family:var(--font-sans);font-size:.9rem;font-weight:600;cursor:pointer;transition:background 180ms ease}
+    .back-link:hover,.close-btn:hover{background:#fff}
+    .reader-kicker{font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-terracotta);margin-bottom:10px}
+    .reader-title{margin:0 0 14px;font-family:var(--font-serif);font-size:clamp(1.85rem,4vw,2.55rem);line-height:1.16;font-weight:600;color:var(--ink-primary)}
+    .reader-meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.92rem;color:var(--ink-muted);padding-bottom:18px;margin-bottom:22px;border-bottom:1px solid var(--glass-hairline)}
+    .reader-lead{font-family:var(--font-serif);font-size:1.2rem;line-height:1.62;color:var(--ink-primary);margin:0 0 24px}
+    .editor-note{padding:16px 20px;border-radius:var(--radius-md);background:rgba(200,141,115,.14);border-left:3px solid var(--accent-terracotta);margin-bottom:28px;font-size:.95rem;color:var(--ink-secondary)}
+    .editor-note strong{color:var(--ink-primary)}
+    .reader-body p{margin:0 0 20px;font-size:1.07rem;line-height:1.82;color:var(--ink-primary)}
+    .footer-note{margin-top:44px;padding:18px 22px;border-radius:var(--radius-lg);background:var(--glass-bg);backdrop-filter:blur(16px);border:1px solid var(--glass-border);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font-size:.88rem;color:var(--ink-muted)}
+
+    .upload-studio{margin:34px 0 28px;padding:26px;border-radius:var(--radius-xl);background:var(--glass-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--glass-border);box-shadow:var(--shadow-soft),inset 0 1px 0 rgba(255,255,255,.85)}
+    .upload-studio h2{font:600 1.55rem var(--font-serif);margin:0 0 6px}.upload-studio p{margin:0 0 16px;color:var(--ink-secondary)}
+    .upload-controls{display:grid;grid-template-columns:1fr 190px;gap:12px;margin-bottom:12px}
+    .upload-studio input[type=text],.upload-studio select,.upload-studio textarea{width:100%;border:1px solid var(--glass-hairline);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.65);color:var(--ink-primary);font:inherit}
+    .upload-studio textarea{min-height:150px;resize:vertical;line-height:1.6;margin-top:12px}
+    .upload-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+    .upload-btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 17px;border:1px solid rgba(255,255,255,.8);border-radius:var(--radius-pill);background:linear-gradient(135deg,#a75c40,#854831);color:#fffaf5;font-weight:650;cursor:pointer;box-shadow:0 8px 20px rgba(128,69,46,.18)}
+    .upload-btn.secondary{background:rgba(255,255,255,.65);color:var(--ink-secondary);box-shadow:none}
+    .upload-status{font-size:.88rem;color:var(--ink-muted);margin-top:10px;min-height:1.4em}
+    .image-preview{display:none;max-width:150px;max-height:150px;object-fit:contain;border-radius:12px;margin-top:12px;border:1px solid var(--glass-hairline)}
+    .gallery-preview{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.gallery-thumb{width:104px;height:104px;object-fit:cover;border-radius:12px;border:1px solid var(--glass-hairline)}
+    .reader-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:24px 0}.reader-gallery img{width:100%;max-height:420px;object-fit:contain;border-radius:14px;background:rgba(255,255,255,.55);border:1px solid var(--glass-hairline)}
+    @media(max-width:620px){.upload-controls{grid-template-columns:1fr}}
+
+    .admin-panel{margin:0 0 24px;padding:20px 22px;border-radius:var(--radius-lg);background:var(--glass-bg);backdrop-filter:blur(18px);border:1px solid var(--glass-border);box-shadow:var(--shadow-card)}
+    .admin-panel h2{margin:0 0 8px;font-family:var(--font-serif);font-size:1.25rem}
+    .admin-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    .admin-row input{min-width:0;flex:1;padding:12px 14px;border:1px solid var(--glass-hairline);border-radius:12px;background:rgba(255,255,255,.72);font:inherit;color:var(--ink-primary)}
+    .admin-row button{padding:12px 18px;border:0;border-radius:999px;background:linear-gradient(135deg,#a75c40,#854831);color:white;font:600 .92rem var(--font-sans);cursor:pointer}
+    .admin-status{font-size:.88rem;color:var(--ink-muted);margin-top:9px;min-height:1.4em}
+    .admin-panel[hidden],.upload-studio[hidden]{display:none!important}
+
+
+    /* Article Library 2.2 — larger shooting stars, reading-time filter and inspiration quote */
+    :root{--font-serif: "Iowan Old Style","Palatino Linotype",Georgia,serif;--font-sans:Inter,"Segoe UI",Roboto,Arial,sans-serif}
+    #cometCanvas{position:absolute;inset:0;width:100%;height:100%;opacity:.78}
+    .ambient-layer{z-index:0}
+    .page-shell{max-width:1200px;padding-top:24px}
+    .mirror-title{letter-spacing:-.035em}
+    .library-tools{display:grid;grid-template-columns:minmax(180px,1fr) auto auto auto;gap:10px;margin:0 0 18px;align-items:center}
+    .search-wrap{min-width:0;display:flex;align-items:center;gap:10px;padding:0 16px;min-height:48px;border-radius:15px;background:rgba(255,251,246,.78);border:1px solid rgba(255,255,255,.85);box-shadow:var(--shadow-card);color:var(--accent-terracotta);font-size:1.35rem}
+    .search-wrap input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--ink-primary);font:500 .94rem var(--font-sans)}
+    .search-wrap input::placeholder{color:#89796e}
+    .sort-select,.favorites-toggle{min-height:48px;padding:0 15px;border:1px solid rgba(255,255,255,.85);border-radius:15px;background:rgba(255,251,246,.78);box-shadow:var(--shadow-card);color:var(--ink-secondary);font:600 .88rem var(--font-sans)}
+    .favorites-toggle{cursor:pointer}.favorites-toggle[aria-pressed=true]{background:#8f573f;color:#fff;border-color:#8f573f}
+    .article-card{padding:0;overflow:hidden;gap:0;position:relative;text-decoration:none;min-height:100%;}
+    .card-cover{height:190px;position:relative;overflow:hidden;background:linear-gradient(135deg,#b9a18b,#705b50 52%,#d9c4a9);background-size:cover;background-position:center}
+    .card-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,20,16,.02),rgba(27,20,16,.35))}
+    .card-cover-label{position:absolute;z-index:1;left:20px;bottom:16px;color:white;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 1px 8px #2b1c16}
+    .card-content{padding:22px 24px 20px;display:flex;flex-direction:column;gap:14px;flex:1}
+    .card-title{font-size:clamp(1.25rem,2.2vw,1.55rem);letter-spacing:-.018em}
+    .card-summary{font-size:.94rem;line-height:1.72}
+    .card-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+    .card-tag{font-size:.72rem;color:#765b4d;background:rgba(167,92,64,.09);border:1px solid rgba(167,92,64,.12);padding:3px 8px;border-radius:999px}
+    .favorite-btn{position:absolute;right:14px;top:14px;z-index:3;width:38px;height:38px;border:1px solid rgba(255,255,255,.7);border-radius:50%;background:rgba(255,250,244,.86);backdrop-filter:blur(10px);color:#81533f;font-size:1.25rem;cursor:pointer;box-shadow:0 4px 14px rgba(30,20,15,.16)}
+    .favorite-btn[aria-pressed=true]{background:#8f573f;color:white}
+    .card-footer{margin-top:auto}
+    .empty-state{grid-column:1/-1;padding:36px 20px;text-align:center;color:var(--ink-muted);border:1px dashed rgba(110,80,60,.25);border-radius:18px;background:rgba(255,250,244,.45)}
+    .reader-cover{width:100%;height:230px;object-fit:cover;border-radius:18px;margin:4px 0 24px;background:#d7c4af}
+    .reader-tags{display:flex;flex-wrap:wrap;gap:7px;margin:-8px 0 20px}
+    .reader-tags span{font-size:.76rem;padding:4px 10px;border-radius:99px;background:rgba(167,92,64,.1);color:#80513b}
+    .admin-panel{margin-top:34px;padding:22px 24px;border-radius:20px;background:rgba(255,250,244,.82);border:1px solid rgba(255,255,255,.82);box-shadow:var(--shadow-card)}
+    .admin-panel h2{font-family:var(--font-serif);font-size:1.3rem;margin:0 0 14px}
+    .footer-note{display:none!important}
+    @media(max-width:760px){.page-shell{padding:16px 14px 54px}.topbar{margin-bottom:20px}.hero{padding:24px 20px}.library-tools{grid-template-columns:1fr 1fr}.search-wrap{grid-column:1/-1}.sort-select,.favorites-toggle{width:100%;min-width:0}.inspiration-quote{padding:20px 18px 18px 48px}.quote-mark{left:14px}.card-cover{height:170px}.card-content{padding:19px}.admin-panel{padding:18px}}
+    @media(max-width:380px){.library-tools{grid-template-columns:1fr}.search-wrap{grid-column:auto}.lang-btn{padding:7px 11px}}
+    @media(prefers-reduced-motion:reduce){#cometCanvas{display:none}.article-card,.articles-grid,.reader-panel{transition:none!important}}
+
+
+/* Article Library 3.0 — editorial studio */
+.studio-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:22px;align-items:start}
+.studio-main,.studio-preview{min-width:0;padding:20px;border:1px solid var(--glass-border);border-radius:18px;background:rgba(255,255,255,.48)}
+.field-label{display:block;margin:13px 0 6px;font-size:.78rem;font-weight:750;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-muted)}
+.studio-main input,.studio-main select,.studio-main textarea{width:100%;min-width:0;padding:12px 14px;border:1px solid var(--glass-hairline);border-radius:12px;background:rgba(255,255,255,.78);color:var(--ink-primary);font:inherit}
+.studio-main input:focus,.studio-main select:focus,.studio-main [contenteditable=true]:focus{outline:2px solid rgba(167,92,64,.25);border-color:var(--accent-terracotta)}
+.cover-picker{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px;border:1px dashed rgba(120,85,65,.3);border-radius:14px;background:rgba(255,255,255,.4)}
+.cover-picker img{width:120px;height:78px;object-fit:cover;border-radius:10px;background:#eadbc8}
+.cover-picker button,.tool-btn{border:1px solid var(--glass-hairline);background:rgba(255,255,255,.82);color:var(--ink-primary);border-radius:9px;padding:8px 11px;cursor:pointer;font:600 .86rem var(--font-sans)}
+.editor-toolbar{display:flex;flex-wrap:wrap;gap:6px;padding:9px;border:1px solid var(--glass-hairline);border-bottom:0;border-radius:12px 12px 0 0;background:rgba(245,237,226,.85)}
+.editor-toolbar select{width:auto;max-width:150px;padding:7px 8px;font-size:.82rem}
+.tool-btn{min-width:34px;padding:7px 9px}.tool-btn:hover,.cover-picker button:hover{background:#fff}
+.rich-editor{min-height:330px;padding:18px;border:1px solid var(--glass-hairline);border-radius:0 0 12px 12px;background:rgba(255,255,255,.82);font:1rem/1.8 Georgia,serif;outline:none;overflow-wrap:anywhere}
+.rich-editor:empty:before{content:attr(data-placeholder);color:#9a8b80;pointer-events:none}
+.rich-editor h2,.rich-editor h3{line-height:1.25}.rich-editor blockquote{margin:18px 0;padding:12px 18px;border-left:3px solid var(--accent-terracotta);background:rgba(167,92,64,.08);border-radius:0 10px 10px 0}
+.rich-editor img{max-width:100%;height:auto;border-radius:12px;margin:12px 0}.rich-editor pre{white-space:pre-wrap;padding:14px;border:1px dashed #a75c40;border-radius:10px;background:#f8f0e8}
+.rich-editor [data-style="dashed"]{border-bottom:2px dashed var(--accent-terracotta)}
+.preview-card{overflow:hidden;border:1px solid rgba(120,85,65,.16);border-radius:15px;background:rgba(255,255,255,.84);box-shadow:var(--shadow-card)}
+.preview-card img{display:block;width:100%;height:165px;object-fit:cover;background:#eadbc8}.preview-placeholder{height:165px;display:grid;place-items:center;background:linear-gradient(135deg,#eadbc8,#f8f0e8);color:#8d7564;font:italic 1rem Georgia,serif}
+.preview-copy{padding:16px}.preview-copy small{color:var(--accent-terracotta);font-weight:700;text-transform:uppercase;letter-spacing:.08em}.preview-copy h3{font:600 1.3rem/1.25 Georgia,serif;margin:9px 0}.preview-copy p{font-size:.9rem;color:var(--ink-secondary);margin:0}
+.preview-reading{margin-top:18px;padding-top:16px;border-top:1px solid var(--glass-hairline)}.preview-reading h4{margin:0 0 8px;font:600 1.1rem Georgia,serif}.preview-reading div{font: .92rem/1.7 Georgia,serif;color:var(--ink-secondary);max-height:220px;overflow:auto}
+.studio-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.studio-actions .upload-btn{border:0}.studio-actions .cancel-edit{display:none}
+@media(max-width:820px){.studio-layout{grid-template-columns:1fr}.studio-preview{order:2}.rich-editor{min-height:260px}}
+
+  
+/* Article Library 3.1 — writing workflow */
+.editor-metrics{display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0 2px;color:var(--ink-muted);font: .78rem var(--font-sans)}
+.editor-metrics span{padding:5px 9px;border:1px solid var(--glass-hairline);border-radius:99px;background:rgba(255,255,255,.48)}
+.rich-editor table{width:100%;border-collapse:collapse;margin:16px 0}.rich-editor td,.rich-editor th{border:1px solid #cbb9a7;padding:8px;text-align:left}.rich-editor a{color:#87513b;text-decoration:underline}
+.studio-actions .secondary{border:1px solid var(--glass-hairline);background:rgba(255,255,255,.8);color:var(--ink-primary)}
+
+
+/* Article reading experience 3.2 */
+.reader-panel{width:min(860px,100vw);padding:34px clamp(22px,6vw,76px) 100px;background:#fbf8f2}
+.reader-panel:before{content:"ARTICLE LIBRARY  /  RESEARCH & IDEAS";display:block;margin:4px 0 28px;font-size:.68rem;letter-spacing:.18em;font-weight:800;color:#a8795f}
+.reader-title{max-width:18ch;font-size:clamp(2.15rem,5vw,3.35rem);letter-spacing:-.035em;line-height:1.08;margin-bottom:20px}
+.reader-meta{font-size:.82rem;letter-spacing:.035em;text-transform:uppercase;gap:10px 20px;color:#8a7669}
+.reader-lead{font-size:1.28rem;line-height:1.72;color:#59483e;padding:20px 0 22px;border-bottom:1px solid #e9ded2;margin-bottom:25px}
+.reader-body{max-width:68ch;margin:0 auto;font-family:Georgia,"Iowan Old Style",serif;font-size:1.13rem;line-height:1.95;letter-spacing:.003em;color:#302820}
+.reader-body p{font:inherit;line-height:inherit;margin:0 0 1.55em;color:inherit}
+.reader-body h2,.reader-body h3{font-family:var(--font-serif);line-height:1.25;letter-spacing:-.02em;margin:2em 0 .75em;color:#34251e}
+.reader-body h2{font-size:1.8rem}.reader-body h3{font-size:1.4rem}
+.reader-body blockquote{margin:2em 0;padding:18px 24px;border-left:3px solid #b47759;background:#f2e9df;color:#6b5142;font-style:italic}
+.reader-body img{max-width:100%;height:auto;border-radius:14px;margin:1.2em 0}
+.word-token{cursor:pointer;border-radius:3px;transition:background .15s,color .15s}
+.word-token:hover,.word-token:focus{background:#ead5c2;color:#713f2d;outline:none}
+.reader-tools-fixed{position:fixed;z-index:65;right:18px;bottom:18px;display:flex;gap:9px;align-items:center}
+.reader-tool-btn{border:1px solid rgba(124,86,64,.22);background:rgba(255,250,244,.94);backdrop-filter:blur(18px);box-shadow:0 8px 26px rgba(49,32,22,.16);border-radius:999px;padding:11px 15px;color:#513a2d;font:600 .85rem var(--font-sans);cursor:pointer}
+.reader-tool-btn:hover{background:#fff}
+.vocab-panel{position:fixed;z-index:70;right:18px;bottom:76px;width:min(360px,calc(100vw - 28px));max-height:min(68vh,560px);overflow:auto;padding:18px;border:1px solid rgba(255,255,255,.9);border-radius:20px;background:rgba(255,250,244,.98);box-shadow:0 18px 55px rgba(49,32,22,.22);display:none;color:#302820}
+.vocab-panel.is-open{display:block}
+.vocab-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.vocab-head h3{margin:0;font:600 1.3rem var(--font-serif)}
+.vocab-close{border:0;background:#f0e5da;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:1.1rem}
+.vocab-hint{font-size:.82rem;color:#806d60;margin:0 0 12px}
+.vocab-item{padding:11px 0;border-top:1px solid #eee2d6;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.vocab-item strong{display:block;font:600 1rem var(--font-sans)}.vocab-item small{display:block;color:#806d60;margin-top:3px}
+.vocab-remove{border:0;background:transparent;color:#9b6550;cursor:pointer;font-size:1.1rem;padding:6px}
+.word-translation{position:fixed;z-index:75;left:50%;bottom:84px;transform:translateX(-50%);width:min(390px,calc(100vw - 28px));padding:16px 18px;border-radius:18px;background:#34271f;color:#fff8f0;box-shadow:0 16px 42px rgba(25,16,11,.3);display:none}
+.word-translation.is-open{display:block}.word-translation strong{font-size:1.1rem}.word-translation .translation-result{display:block;margin-top:5px;color:#f0d4bd;font-size:1.03rem}.word-translation .translation-actions{display:flex;gap:8px;margin-top:12px}.word-translation button{border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.1);color:white;border-radius:999px;padding:7px 12px;font:600 .8rem var(--font-sans);cursor:pointer}
+@media(max-width:600px){.reader-panel{padding-top:22px}.reader-panel:before{margin-bottom:22px}.reader-body{font-size:1.07rem;line-height:1.85}.reader-tools-fixed{right:12px;bottom:12px}.reader-tool-btn{padding:10px 12px}.vocab-panel{right:12px;bottom:68px}}
+
+
+
+/* ARTICLE LIBRARY 3.3 — refined editorial system + responsive performance */
+:root{
+ --paper:#f7f3ed;--paper-deep:#eee5da;--ink:#28231f;--ink-soft:#62564c;
+ --copper:#986449;--line:rgba(94,70,53,.15);--surface:rgba(255,253,249,.84);
+ --shadow-editorial:0 24px 70px rgba(49,35,25,.10);
+}
+body{background:radial-gradient(ellipse at 10% 0%,rgba(226,199,168,.42),transparent 38%),radial-gradient(ellipse at 100% 25%,rgba(193,151,123,.22),transparent 38%),linear-gradient(145deg,#f8f4ee 0%,#eee4d8 58%,#e9ddcf 100%);color:var(--ink)}
+.page-shell{max-width:1280px;padding-inline:clamp(16px,3.2vw,42px)}
+.topbar{padding-bottom:17px;border-bottom:1px solid rgba(94,70,53,.12)}
+.brand-badge{background:rgba(255,253,249,.72);border-color:rgba(255,255,255,.9);box-shadow:0 8px 28px rgba(59,41,29,.07)}
+.hero{padding:clamp(30px,5vw,62px);border-radius:32px;background:linear-gradient(118deg,rgba(255,254,251,.94),rgba(246,235,221,.82) 58%,rgba(226,205,185,.75));box-shadow:var(--shadow-editorial),inset 0 1px 0 #fff}
+.mirror-frame{border-radius:15px;padding:12px 23px;background:linear-gradient(135deg,#fffdfa,#e9d8c7 45%,#fffdfa 70%,#d9c0aa);box-shadow:0 12px 28px rgba(65,44,31,.11),inset 0 1px 0 #fff}
+.mirror-title{font-family:"Playfair Display",Georgia,serif;font-weight:600;letter-spacing:-.045em}
+.hero-subtitle{max-width:54ch;font-size:1.04rem;color:#66584e}
+.category-nav{gap:9px}
+.nav-pill{border-color:rgba(255,255,255,.85);background:rgba(255,253,249,.68);box-shadow:0 5px 18px rgba(57,39,28,.055);font-size:.88rem}
+.nav-pill[aria-pressed=true]{background:linear-gradient(135deg,#986449,#754832);box-shadow:0 9px 22px rgba(117,72,50,.2)}
+.library-tools{gap:11px;margin-bottom:24px}
+.search-wrap,.sort-select,.favorites-toggle{border-color:rgba(111,82,62,.13);background:rgba(255,253,249,.82);box-shadow:0 6px 20px rgba(58,40,28,.055)}
+.articles-grid{gap:24px}
+.article-card{border-radius:22px;border-color:rgba(255,255,255,.94);background:rgba(255,253,249,.77);box-shadow:0 10px 30px rgba(56,39,27,.065),inset 0 1px 0 #fff;content-visibility:auto;contain-intrinsic-size:380px}
+.article-card:hover{transform:translateY(-4px);box-shadow:0 20px 42px rgba(56,39,27,.12),inset 0 1px 0 #fff}
+.card-cover{height:clamp(180px,22vw,250px)}
+.card-content{padding:clamp(20px,2.6vw,30px)}
+.card-title{font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.35rem,2.2vw,1.72rem);line-height:1.22;letter-spacing:-.025em}
+.card-summary{color:#62564c;line-height:1.78}
+.card-tag{background:rgba(152,100,73,.075);border-color:rgba(152,100,73,.14);color:#79543f}
+.reader-backdrop{background:rgba(35,27,22,.42);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.reader-panel{width:min(900px,100vw);padding:clamp(24px,5.5vw,72px) clamp(22px,8vw,108px) 120px;background:#fcfaf6;border-left:1px solid rgba(255,255,255,.9);box-shadow:-26px 0 90px rgba(31,23,18,.2)}
+.reader-panel:before{font-size:.64rem;letter-spacing:.22em;color:#a0785d;margin-bottom:38px}
+.reader-toolbar{position:sticky;top:-1px;z-index:5;padding:8px 0 16px;background:linear-gradient(#fcfaf6 72%,rgba(252,250,246,0));}
+.reader-kicker{font-size:.72rem;letter-spacing:.18em;font-weight:800;text-transform:uppercase;color:#9a6b50;margin-bottom:14px}
+.reader-title{max-width:20ch;font-family:"Playfair Display",Georgia,serif;font-size:clamp(2.35rem,5.6vw,4.35rem);font-weight:600;line-height:1.045;letter-spacing:-.045em;color:#28221e}
+.reader-meta{display:flex;flex-wrap:wrap;font-size:.72rem;letter-spacing:.1em;color:#8a7769}
+.reader-lead{font-family:"DM Sans",sans-serif;font-size:clamp(1.1rem,2vw,1.34rem);line-height:1.75;color:#655448;border-bottom:1px solid #e8ded3;padding:24px 0 28px}
+.reader-body{max-width:66ch;font-family:Georgia,"Iowan Old Style",serif;font-size:clamp(1.08rem,1.35vw,1.2rem);line-height:2.02;letter-spacing:.002em;color:#332c26}
+.reader-body p{margin-bottom:1.65em}
+.reader-body h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.65rem,3vw,2.15rem);margin:2.3em 0 .72em}
+.reader-body h3{font-family:"Playfair Display",Georgia,serif;font-size:1.48rem;margin:2em 0 .65em}
+.reader-body blockquote{margin:2.2em 0;padding:22px 26px;border-left:3px solid #a87556;border-radius:0 14px 14px 0;background:linear-gradient(110deg,#f3ebe2,#f8f4ee);font-size:1.08em;color:#6b5142}
+.reader-body img{display:block;width:auto;max-width:100%;max-height:560px;object-fit:contain;margin:2em auto;border-radius:16px;box-shadow:0 12px 34px rgba(53,37,26,.1)}
+.word-token{box-decoration-break:clone;-webkit-box-decoration-break:clone;text-decoration:underline;text-decoration-color:rgba(152,100,73,.24);text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer}
+.word-token:hover,.word-token:focus{background:#f0e1d3;color:#75452f;outline:2px solid rgba(152,100,73,.18);outline-offset:2px}
+.reader-tools-fixed{right:clamp(12px,2.5vw,30px);bottom:clamp(12px,2.5vw,28px);gap:8px}
+.reader-tool-btn{border-color:rgba(255,255,255,.9);background:rgba(252,249,244,.96);box-shadow:0 10px 28px rgba(44,31,22,.17);font-size:.82rem}
+.vocab-panel{border-color:#fff;background:#fffdf9;box-shadow:0 24px 70px rgba(38,27,19,.24)}
+.vocab-head h3{font-family:"Playfair Display",Georgia,serif}
+.word-translation{background:#302720;border:1px solid rgba(255,255,255,.16);box-shadow:0 20px 55px rgba(25,16,11,.32)}
+.admin-panel{border-color:rgba(255,255,255,.9);background:rgba(255,253,249,.76);box-shadow:var(--shadow-editorial)}
+button,input,select{touch-action:manipulation}
+img{height:auto}
+@media(max-width:760px){
+ .page-shell{padding:14px 13px 48px}.hero{border-radius:24px}.articles-grid{gap:16px}
+ .reader-panel{padding:20px 22px 112px}.reader-panel:before{margin:8px 0 24px}
+ .reader-toolbar{padding-bottom:12px}.reader-title{font-size:clamp(2.1rem,9vw,3.1rem)}
+ .reader-body{font-size:1.08rem;line-height:1.9}.reader-body h2{font-size:1.7rem}
+ .reader-tools-fixed{left:12px;right:12px;justify-content:flex-end;bottom:12px}
+ .reader-tool-btn{padding:10px 13px}.vocab-panel{right:12px;bottom:66px}
+ .word-translation{bottom:72px}
+}
+@media(max-width:420px){.reader-panel{padding-inline:18px}.reader-lead{font-size:1.08rem}.reader-meta{gap:8px 12px}.reader-tool-btn{font-size:.76rem}}
+@media(max-width:760px),(pointer:coarse){.bokeh{filter:blur(38px);opacity:.3}.reader-panel,.hero,.article-card,.nav-pill{backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bokeh{animation:none!important}*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* 4.5 learning ecosystem */
+.feature-launcher{margin:0 0 30px;padding:24px;border:1px solid rgba(255,255,255,.82);border-radius:24px;background:rgba(255,250,244,.48);box-shadow:var(--shadow-card);backdrop-filter:blur(16px)}
+.feature-launcher-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:17px}.feature-kicker{font-size:.68rem;font-weight:800;letter-spacing:.16em;color:var(--accent-terracotta)}.feature-launcher h2{margin:4px 0 0;font:600 clamp(1.35rem,3vw,1.8rem) var(--font-serif)}.feature-version{font-size:.8rem;letter-spacing:.1em;color:var(--ink-muted);border:1px solid var(--glass-hairline);padding:6px 10px;border-radius:99px}
+.feature-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.feature-tile{display:flex;align-items:center;gap:11px;text-align:left;min-width:0;padding:13px;border:1px solid rgba(255,255,255,.9);border-radius:16px;background:rgba(255,255,255,.58);color:var(--ink-primary);cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s}.feature-tile:hover{transform:translateY(-2px);background:#fffaf4;box-shadow:0 10px 22px rgba(58,37,26,.09)}.feature-icon{width:37px;height:37px;flex:0 0 37px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#fff,#ead7c5);color:#925638;font-size:1.25rem}.feature-tile span:nth-child(2){display:grid;gap:2px;min-width:0}.feature-tile strong{font-size:.86rem}.feature-tile small{font-size:.7rem;color:var(--ink-muted)}.feature-tile>b{margin-left:auto;color:var(--accent-terracotta)}
+.lab-backdrop{position:fixed;inset:0;z-index:120;background:rgba(32,25,21,.48);backdrop-filter:blur(9px);display:none;align-items:center;justify-content:center;padding:16px}.lab-backdrop.open{display:flex}.lab-window{width:min(900px,100%);max-height:min(88vh,900px);overflow:auto;border:1px solid rgba(255,255,255,.8);border-radius:25px;background:linear-gradient(145deg,#fffaf4,#efe1d2);box-shadow:0 28px 90px rgba(20,13,9,.3);padding:clamp(18px,3vw,30px)}.lab-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.lab-top h2{margin:0;font:600 clamp(1.45rem,4vw,2.1rem) var(--font-serif)}.lab-close{border:0;border-radius:50%;width:38px;height:38px;background:rgba(133,83,55,.1);font-size:1.3rem;cursor:pointer;color:#593b2c}.lab-sub{color:var(--ink-muted);margin:-8px 0 18px;font-size:.9rem}.lab-card{padding:17px;border:1px solid rgba(167,92,64,.14);border-radius:17px;background:rgba(255,255,255,.62);margin:12px 0}.lab-card h3{margin:0 0 8px;font:600 1.15rem var(--font-serif)}.lab-input,.lab-select,.lab-textarea{width:100%;padding:12px 13px;border:1px solid rgba(110,76,56,.2);border-radius:12px;background:#fffdf9;color:#2d211a;font:inherit}.lab-textarea{min-height:100px;resize:vertical}.lab-action{border:0;border-radius:12px;background:#965a3e;color:white;padding:11px 15px;font-family:var(--font-sans);font-size:.88rem;font-weight:600;cursor:pointer;margin:7px 7px 0 0}.lab-action.secondary{background:#ead9c9;color:#593b2c}.lab-output{white-space:pre-wrap;line-height:1.65;color:#49392f}.lab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.lab-term{padding:13px;border-radius:13px;background:rgba(255,255,255,.72);border:1px solid rgba(167,92,64,.12)}.lab-term strong{display:block;margin-bottom:4px}.lab-term p{margin:0;color:#65554b;font-size:.88rem}.universe-stage{height:330px;position:relative;overflow:hidden;border-radius:18px;background:radial-gradient(circle at 50% 48%,#314b75 0,#17233f 36%,#090f20 78%);display:grid;place-items:center;color:white}.universe-stage canvas{width:100%;height:100%;display:block}.lab-note{font-size:.78rem;color:var(--ink-muted);margin-top:8px}.progress-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid rgba(100,70,50,.12);font-size:.88rem}.progress-track{height:7px;border-radius:99px;background:#eaded2;overflow:hidden;margin-top:6px}.progress-track span{display:block;height:100%;background:linear-gradient(90deg,#a75c40,#d9a878);border-radius:99px}
+.reader-progress{position:sticky;top:0;height:4px;background:rgba(167,92,64,.12);z-index:4;margin:-1px 0 14px}.reader-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#a75c40,#d9a878);transition:width .15s}
+@media(max-width:760px){.feature-buttons{grid-template-columns:repeat(2,minmax(0,1fr))}.feature-launcher{padding:17px}.lab-grid{grid-template-columns:1fr}.universe-stage{height:260px}}
+@media(max-width:390px){.feature-buttons{grid-template-columns:1fr}.feature-tile{padding:11px}}
+
+
+/* 5.0 free member accounts */
+.topbar-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.google-signin-btn{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.9);border-radius:999px;padding:9px 14px;background:rgba(255,253,249,.86);color:#302720;font:600 .8rem var(--font-sans);box-shadow:0 7px 20px rgba(58,37,26,.08);cursor:pointer}
+.google-g{display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:#fff;color:#4285f4;font-weight:800;font-size:1rem}
+.account-chip{display:flex;align-items:center;gap:8px;max-width:260px;padding:7px 10px;border:1px solid rgba(255,255,255,.85);border-radius:999px;background:rgba(255,253,249,.8);font-size:.74rem;color:var(--ink-secondary)}
+.account-chip span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:135px}
+.account-dot{width:7px;height:7px;border-radius:50%;background:#5d9a68;flex:0 0 7px}
+.account-chip button{border:0;background:transparent;color:var(--accent-terracotta);font:600 .72rem var(--font-sans);cursor:pointer}
+.member-note{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 24px}
+.member-note>div{padding:14px 17px;border:1px solid rgba(255,255,255,.82);border-radius:16px;background:rgba(255,250,244,.48)}
+.member-note strong,.member-note span{display:block}.member-note strong{font:600 .95rem var(--font-serif);margin-bottom:4px}.member-note span{font-size:.78rem;line-height:1.5;color:var(--ink-muted)}
+.feature-tile[data-open-lab="progress"]:after{content:"MEMBERS";font-size:.55rem;letter-spacing:.08em;color:#956347;border:1px solid rgba(149,99,71,.25);border-radius:99px;padding:3px 5px;margin-left:auto}
+@media(max-width:650px){.topbar{align-items:flex-start;gap:10px}.topbar-actions{gap:7px}.google-signin-btn{padding:8px 10px;font-size:.72rem}.account-chip{max-width:190px}.member-note{grid-template-columns:1fr}}
+
+
+/* ARTICLE LIBRARY 10.0 — Science Universe design layer */
+:root{--al10-ink:#241d19;--al10-muted:#76665d;--al10-line:rgba(91,64,48,.13);--al10-glass:rgba(255,251,246,.72)}
+.science-universe{position:relative;margin:0 0 28px;padding:25px;border:1px solid rgba(255,255,255,.86);border-radius:26px;background:linear-gradient(125deg,rgba(255,253,249,.88),rgba(237,218,199,.64));box-shadow:0 20px 48px rgba(67,43,29,.10),inset 0 1px 0 #fff;overflow:hidden}
+.science-universe:after{content:"";position:absolute;width:280px;height:280px;border:1px solid rgba(167,92,64,.13);border-radius:50%;right:-110px;top:-150px;box-shadow:0 0 0 24px rgba(255,255,255,.13),0 0 0 52px rgba(167,92,64,.035);pointer-events:none}
+.al10-eyebrow{display:flex;align-items:center;gap:9px;color:#9a6248;font-size:.68rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.al10-live-dot{width:7px;height:7px;border-radius:50%;background:#78936c;box-shadow:0 0 0 4px rgba(120,147,108,.12)}
+.al10-universe-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:9px 0 18px;position:relative;z-index:1}
+.al10-universe-head h2{font:600 clamp(1.7rem,4vw,2.35rem)/1.1 var(--font-serif);letter-spacing:-.035em;margin:0}
+.al10-universe-head p{max-width:48ch;margin:8px 0 0;color:var(--ink-secondary);font-size:.9rem}
+.al10-version{border:1px solid rgba(167,92,64,.2);background:rgba(255,255,255,.56);border-radius:999px;padding:7px 11px;color:#8a563d;font-size:.72rem;font-weight:800;letter-spacing:.08em;white-space:nowrap}
+.al10-grid{display:grid;grid-template-columns:1.18fr .82fr;gap:14px;position:relative;z-index:1}
+.al10-command,.al10-insight{min-width:0;padding:17px;border:1px solid rgba(255,255,255,.9);border-radius:18px;background:rgba(255,255,255,.52);box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+.al10-command-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}
+.al10-command-top strong,.al10-insight strong{font:600 1rem var(--font-serif)}
+.al10-shortcut{font-size:.68rem;color:#8c786a;border:1px solid var(--al10-line);border-radius:7px;padding:4px 7px}
+.al10-search{display:flex;gap:8px}
+.al10-search input{width:100%;min-width:0;border:1px solid rgba(123,87,65,.17);border-radius:12px;padding:12px 13px;background:rgba(255,255,255,.8);font: .9rem var(--font-sans);color:var(--ink-primary);outline:none}
+.al10-search input:focus{border-color:#ad765a;box-shadow:0 0 0 3px rgba(167,92,64,.1)}
+.al10-search button,.al10-action{border:0;border-radius:12px;padding:0 15px;background:linear-gradient(135deg,#a75c40,#854831);color:#fffaf5;font:650 .84rem var(--font-sans);cursor:pointer;white-space:nowrap}
+.al10-topics{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.al10-topic{border:1px solid rgba(167,92,64,.16);border-radius:999px;padding:6px 10px;background:rgba(255,255,255,.55);color:#76513f;font-size:.74rem;cursor:pointer}
+.al10-topic:hover{background:#fff}
+.al10-insight{display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,rgba(255,255,255,.62),rgba(226,199,174,.42))}
+.al10-insight-label{font-size:.66rem;font-weight:800;letter-spacing:.14em;color:#a16a4e;text-transform:uppercase}
+.al10-insight blockquote{margin:10px 0 12px;font:italic 1.04rem/1.55 var(--font-serif);color:#49372c}
+.al10-insight small{color:var(--ink-muted);font-size:.76rem}
+.al10-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px;position:relative;z-index:1}
+.al10-metric{padding:11px 13px;border-radius:14px;border:1px solid rgba(255,255,255,.86);background:rgba(255,255,255,.44)}
+.al10-metric b{display:block;font:600 1.25rem var(--font-serif);color:#6e4835}
+.al10-metric span{font-size:.68rem;color:var(--ink-muted)}
+.al10-labs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 28px}
+.al10-lab{position:relative;min-height:126px;text-align:left;padding:15px;border:1px solid rgba(255,255,255,.9);border-radius:17px;background:rgba(255,251,246,.65);box-shadow:0 8px 22px rgba(58,37,26,.055);cursor:pointer;color:var(--ink-primary);transition:transform .2s,box-shadow .2s}
+.al10-lab:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(58,37,26,.1)}
+.al10-lab-icon{display:grid;place-items:center;width:35px;height:35px;border-radius:12px;background:rgba(167,92,64,.1);color:#93583e;font-size:1.2rem;margin-bottom:10px}
+.al10-lab b{display:block;font:600 .98rem var(--font-serif)}
+.al10-lab small{display:block;margin-top:4px;color:var(--ink-muted);font-size:.72rem;line-height:1.45}
+.al10-lab em{position:absolute;right:13px;top:14px;color:#a8795f;font-style:normal}
+.al10-footnote{margin:12px 2px 0;color:#89796e;font-size:.72rem;line-height:1.5}
+.al10-command-hint{min-height:1.25em;margin:8px 2px 0;color:#8a624d;font-size:.74rem}
+.al10-modal{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:18px;background:rgba(38,26,19,.42);backdrop-filter:blur(10px)}
+.al10-modal.open{display:grid}
+.al10-modal-card{width:min(760px,100%);max-height:min(86vh,850px);overflow:auto;border:1px solid rgba(255,255,255,.8);border-radius:23px;padding:22px;background:linear-gradient(160deg,#fffaf4,#f0e2d3);box-shadow:0 28px 90px rgba(25,15,10,.28)}
+.al10-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.al10-modal-head h2{margin:0;font:600 1.55rem var(--font-serif)}
+.al10-modal-close{width:36px;height:36px;border:1px solid var(--al10-line);border-radius:50%;background:#fff;color:#614637;font-size:1.3rem;cursor:pointer}
+.al10-modal-copy{color:#68574b;font-size:.9rem;line-height:1.65}
+.al10-modal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.al10-concept{padding:14px;border:1px solid rgba(167,92,64,.15);border-radius:14px;background:rgba(255,255,255,.62)}
+.al10-concept b{font:600 1rem var(--font-serif)}
+.al10-concept p{margin:6px 0 0;color:#6c5a4e;font-size:.8rem;line-height:1.55}
+.al10-orbit{height:220px;position:relative;display:grid;place-items:center;overflow:hidden;border-radius:17px;background:radial-gradient(circle at 50% 50%,#6f5547,#2e2929 75%);margin:14px 0;color:#fff}
+.al10-orbit:before,.al10-orbit:after{content:"";position:absolute;width:170px;height:170px;border:1px solid rgba(255,255,255,.38);border-radius:50%;transform:scaleX(1.8) rotate(-25deg)}
+.al10-orbit:after{width:120px;height:120px;transform:scaleX(1.8) rotate(35deg)}
+.al10-sun{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff5c7,#e6a04d 60%,#9e5838);box-shadow:0 0 35px #e6a04d;z-index:1}
+.al10-planet{position:absolute;width:12px;height:12px;border-radius:50%;background:#d9b18d;box-shadow:0 0 14px rgba(255,255,255,.5);animation:al10Orbit 9s linear infinite}
+@keyframes al10Orbit{from{transform:rotate(0deg) translateX(115px) rotate(0deg)}to{transform:rotate(360deg) translateX(115px) rotate(-360deg)}}
+@media(max-width:760px){.science-universe{padding:19px}.al10-grid{grid-template-columns:1fr}.al10-labs{grid-template-columns:repeat(2,minmax(0,1fr))}.al10-universe-head{align-items:flex-start}.al10-metrics{gap:6px}.al10-metric{padding:9px}.al10-metric span{font-size:.62rem}}
+@media(max-width:420px){.al10-universe-head{display:block}.al10-version{display:inline-block;margin-top:12px}.al10-search button{padding:0 11px}.al10-modal-grid{grid-template-columns:1fr}}
+
+
+/* ARTICLE LIBRARY 12.0 — unified 12-pillar ecosystem */
+.al12-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:26px 2px 13px}
+.al12-heading h3{margin:0;font:600 1.35rem var(--font-serif);color:var(--ink-primary)}
+.al12-heading p{margin:4px 0 0;color:var(--ink-muted);font-size:.8rem}
+.al10-labs.al12-grid{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:30px}
+.al12-grid .al10-lab{min-height:145px}
+.al12-grid .al10-lab small{max-width:28ch}
+.al12-grid .al10-lab[data-al10-open="orion"] .al10-lab-icon{background:rgba(111,102,147,.13);color:#655d91}
+.al12-grid .al10-lab[data-al10-open="graph"] .al10-lab-icon{background:rgba(83,132,132,.13);color:#477e7d}
+.al12-grid .al10-lab[data-al10-open="observatory"] .al10-lab-icon{background:rgba(67,112,147,.13);color:#416f91}
+.al12-grid .al10-lab[data-al10-open="profile"] .al10-lab-icon{background:rgba(158,121,75,.13);color:#906b3f}
+.al12-grid .al10-lab[data-al10-open="studio"] .al10-lab-icon{background:rgba(167,92,64,.13);color:#93583e}
+.al12-grid .al10-lab[data-al10-open="conference"] .al10-lab-icon{background:rgba(116,130,93,.13);color:#69794f}
+.al12-grid .al10-lab[data-al10-open="experiment"] .al10-lab-icon{background:rgba(79,131,133,.13);color:#477f81}
+.al12-grid .al10-lab[data-al10-open="encyclopedia"] .al10-lab-icon{background:rgba(156,107,136,.13);color:#8e5e7a}
+.al12-grid .al10-lab[data-al10-open="timeline"] .al10-lab-icon{background:rgba(173,124,68,.13);color:#956a36}
+.al12-grid .al10-lab[data-al10-open="community"] .al10-lab-icon{background:rgba(106,126,151,.13);color:#5b7390}
+.al12-form{display:grid;gap:10px;margin:14px 0}
+.al12-form label{display:grid;gap:5px;color:#715b4d;font-size:.78rem;font-weight:700}
+.al12-form input,.al12-form textarea,.al12-form select{width:100%;padding:11px 12px;border:1px solid rgba(123,87,65,.2);border-radius:11px;background:rgba(255,255,255,.82);color:#392b23;font:inherit}
+.al12-form textarea{min-height:88px;resize:vertical}
+.al12-btn{border:0;border-radius:11px;padding:10px 14px;background:linear-gradient(135deg,#a75c40,#854831);color:#fffaf5;font:650 .82rem var(--font-sans);cursor:pointer}
+.al12-btn.secondary{background:rgba(255,255,255,.8);color:#76513f;border:1px solid rgba(167,92,64,.2)}
+.al12-result{margin-top:12px;padding:13px;border:1px solid rgba(167,92,64,.16);border-radius:13px;background:rgba(255,255,255,.6);color:#5c483b;font-size:.84rem;line-height:1.6;white-space:pre-wrap}
+.al12-graph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.al12-node{padding:12px 8px;border:1px solid rgba(167,92,64,.2);border-radius:12px;background:rgba(255,255,255,.65);color:#694b3b;font-weight:700;font-size:.78rem;cursor:pointer}
+.al12-node.active{background:#8f573d;color:white}
+.al12-source{display:inline-flex;margin:5px 6px 5px 0;padding:7px 10px;border-radius:999px;background:rgba(255,255,255,.75);border:1px solid rgba(167,92,64,.18);color:#81533d;text-decoration:none;font-size:.78rem}
+.al12-source:hover{background:white}
+.al12-list{padding-left:20px;color:#67564a;font-size:.86rem;line-height:1.7}
+.al12-status{font-size:.76rem;color:#71815d;margin-top:8px;min-height:1.2em}
+@media(max-width:760px){.al10-labs.al12-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.al12-heading{align-items:flex-start;flex-direction:column}}
+@media(max-width:390px){.al10-labs.al12-grid{gap:7px}.al12-grid .al10-lab{padding:12px;min-height:138px}}
+
+
+    /* Article Library 13.0 — premium editorial layer */
+    .theme-toggle{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--glass-hairline);background:var(--glass-bg);color:var(--ink-primary);border-radius:999px;padding:9px 13px;font:600 12px var(--font-sans);cursor:pointer;backdrop-filter:blur(16px);transition:.2s}
+    .theme-toggle:hover{transform:translateY(-1px);box-shadow:var(--shadow-card)}
+    .admin-panel{display:none!important}.admin-panel.author-access-open{display:block!important}
+    .editor-pro-fields{display:grid;gap:9px;margin:14px 0;padding:16px;border:1px solid var(--glass-hairline);border-radius:16px;background:var(--glass-bg)}
+    .editor-toolbar{position:sticky;top:8px;z-index:5;padding:10px;border:1px solid var(--glass-hairline);border-radius:16px;background:var(--glass-bg-strong);backdrop-filter:blur(18px);box-shadow:var(--shadow-card)}
+    .editor-toolbar select,.editor-toolbar button{min-height:36px}
+    .rich-editor{min-height:440px;line-height:1.85;font-size:17px;padding:28px;background:var(--glass-bg-strong);border:1px solid var(--glass-hairline);border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+    .rich-editor h1,.rich-editor h2,.rich-editor h3,.rich-editor h4{line-height:1.2;letter-spacing:-.025em;margin:1.5em 0 .55em}
+    .rich-editor blockquote{margin:1.5em 0;padding:14px 20px;border-left:3px solid var(--accent-terracotta);background:var(--glass-bg);border-radius:0 12px 12px 0}
+    .rich-editor table{width:100%;border-collapse:collapse;margin:18px 0}.rich-editor td,.rich-editor th{border:1px solid var(--glass-hairline);padding:10px;text-align:left}
+    .rich-editor img{max-width:100%;height:auto;border-radius:14px}.studio-preview{position:sticky;top:18px;align-self:start}
+    body[data-theme="dark"]{--bg-cream:#0a111d;--bg-sand:#111d2c;--bg-terracotta:#24364d;--bg-amber:#263b54;--ink-primary:#edf3fb;--ink-secondary:#c2cede;--ink-muted:#91a1b6;--glass-bg:rgba(19,31,48,.72);--glass-bg-strong:rgba(14,24,39,.91);--glass-border:rgba(177,203,232,.16);--glass-hairline:rgba(181,205,232,.18);--accent-terracotta:#83b9ed;--accent-amber:#9cc9f2;--shadow-soft:0 18px 50px rgba(0,0,0,.34);--shadow-card:0 10px 30px rgba(0,0,0,.24);color-scheme:dark}
+    body[data-theme="dark"]{background:radial-gradient(circle at 12% 10%,rgba(49,91,132,.36),transparent 42%),radial-gradient(circle at 88% 18%,rgba(38,72,111,.34),transparent 46%),linear-gradient(155deg,#08111d 0%,#111d2d 55%,#17283b 100%)}
+    body[data-theme="dark"] .topbar,body[data-theme="dark"] .inspiration-quote,body[data-theme="dark"] .science-universe,body[data-theme="dark"] .learning-ecosystem,body[data-theme="dark"] .preview-card,body[data-theme="dark"] .reader-panel,body[data-theme="dark"] .al10-modal-card,body[data-theme="dark"] .lab-card{background:var(--glass-bg-strong);color:var(--ink-primary);border-color:var(--glass-hairline)}
+    body[data-theme="dark"] input,body[data-theme="dark"] textarea,body[data-theme="dark"] select{background:#111f31;color:#edf3fb;border-color:rgba(181,205,232,.22)}
+    body[data-theme="dark"] .article-card,body[data-theme="dark"] .al10-card,body[data-theme="dark"] .tool-btn{background:var(--glass-bg);color:var(--ink-primary);border-color:var(--glass-hairline)}
+    body[data-theme="dark"] .rich-editor{background:#0e1a2a;color:#edf3fb}
+    @media(max-width:680px){.theme-toggle{padding:8px 10px}.theme-toggle #themeLabel{display:none}.rich-editor{padding:17px;min-height:360px}.studio-preview{position:static}}
+
+    /* ARTICLE LIBRARY 14.0 — Obsidian / Editorial Atelier design system */
+    :root{
+      --bg-cream:#f7f8fb;--bg-sand:#e9edf4;--bg-terracotta:#dce5f2;--bg-amber:#d9e4f2;
+      --ink-primary:#172033;--ink-secondary:#45536a;--ink-muted:#718096;
+      --glass-bg:rgba(255,255,255,.72);--glass-bg-strong:rgba(255,255,255,.94);
+      --glass-border:rgba(255,255,255,.86);--glass-hairline:rgba(46,64,91,.14);
+      --accent-terracotta:#496eaa;--accent-amber:#8b6bb5;
+      --shadow-soft:0 24px 70px rgba(35,52,80,.10);--shadow-card:0 12px 34px rgba(35,52,80,.08);
+      --font-serif:"Playfair Display","Iowan Old Style",Georgia,serif;
+      --font-sans:"DM Sans",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    }
+    body{
+      background:
+        radial-gradient(ellipse at 8% 4%,rgba(163,190,231,.35),transparent 34%),
+        radial-gradient(ellipse at 94% 14%,rgba(203,185,231,.28),transparent 34%),
+        linear-gradient(145deg,#f8f9fc 0%,#edf1f7 52%,#e8edf5 100%);
+      letter-spacing:.002em;
+    }
+    .page-shell{max-width:1240px;padding-top:24px}
+    .topbar{position:relative;padding:10px 12px;border:1px solid rgba(255,255,255,.82);border-radius:22px;background:rgba(255,255,255,.56);backdrop-filter:blur(24px);box-shadow:0 12px 36px rgba(35,52,80,.06)}
+    .brand-badge{border:1px solid var(--glass-hairline);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 22px rgba(35,52,80,.06)}
+    .glass-icon{background:linear-gradient(145deg,#fff,#dce8fa);color:#42689f;border-color:#fff}
+    .hero{padding:clamp(30px,5vw,58px);border-radius:32px;background:linear-gradient(120deg,rgba(255,255,255,.96),rgba(239,244,252,.88) 55%,rgba(229,235,248,.84));border:1px solid rgba(255,255,255,.95);box-shadow:0 28px 80px rgba(40,58,88,.12),inset 0 1px 0 #fff}
+    .hero::before{background:radial-gradient(ellipse at 84% 12%,rgba(255,255,255,.9),transparent 35%),radial-gradient(ellipse at 8% 100%,rgba(110,145,197,.12),transparent 44%)}
+    .hero::after{border-color:rgba(88,119,168,.16);box-shadow:0 0 0 24px rgba(117,149,198,.05),0 0 0 52px rgba(117,149,198,.035)}
+    .mirror-frame{background:linear-gradient(130deg,rgba(255,255,255,.96),rgba(218,230,249,.7),rgba(255,255,255,.94));box-shadow:0 14px 34px rgba(48,70,108,.13),inset 0 1px 2px #fff}
+    .mirror-frame::before{background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(231,238,249,.55));border-color:rgba(255,255,255,.9)}
+    .mirror-title{background:linear-gradient(120deg,#14233d 0%,#456da8 52%,#765e9d 100%);-webkit-background-clip:text;background-clip:text}
+    .hero-subtitle{max-width:68ch;font-size:clamp(1rem,1.5vw,1.13rem)}
+    .inspiration-quote{background:rgba(255,255,255,.64);border-color:rgba(255,255,255,.92);box-shadow:0 14px 38px rgba(35,52,80,.06)}
+    .quote-mark{color:rgba(76,112,169,.42)}
+    .quote-author{color:#5577aa}
+    .nav-pill,.search-wrap,.sort-select,.favorites-toggle{border-color:rgba(79,104,145,.15);box-shadow:0 8px 24px rgba(35,52,80,.06)}
+    .nav-pill[aria-pressed=true]{background:linear-gradient(135deg,#496fae,#655f9f);box-shadow:0 12px 26px rgba(67,91,143,.24)}
+    .section-title{letter-spacing:-.025em}
+    .article-card,.al10-card,.tool-btn,.lab-card,.preview-card{transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}
+    .article-card:hover,.al10-card:hover,.lab-card:hover{transform:translateY(-4px);box-shadow:0 22px 48px rgba(35,52,80,.13)}
+    .card-cover{background-color:#263b5c}
+    .card-tag{color:#49648d;background:rgba(83,119,174,.09);border-color:rgba(83,119,174,.16)}
+    .theme-toggle{border-color:rgba(80,105,148,.2);background:rgba(255,255,255,.8);box-shadow:0 8px 24px rgba(35,52,80,.07)}
+    .editor-pro-fields,.editor-toolbar,.rich-editor{border-color:rgba(80,105,148,.18);box-shadow:0 12px 30px rgba(35,52,80,.06)}
+    .editor-toolbar{background:rgba(250,252,255,.96)}
+    .editor-toolbar button,.editor-toolbar select{border-radius:9px}
+    .rich-editor{background:#fff;box-shadow:inset 0 1px 2px rgba(30,48,78,.035),0 12px 30px rgba(35,52,80,.05)}
+    .rich-editor:focus{outline:2px solid rgba(82,120,181,.25);outline-offset:2px}
+    .studio-preview{filter:drop-shadow(0 10px 22px rgba(35,52,80,.06))}
+    button,a,input,textarea,select{ -webkit-tap-highlight-color:transparent }
+    button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[contenteditable="true"]:focus-visible{outline:2px solid #7296ca;outline-offset:3px}
+    .theme-toggle:active,.nav-pill:active,.tool-btn:active{transform:scale(.98)}
+    body[data-theme="dark"]{
+      --bg-cream:#05070c;--bg-sand:#090e18;--bg-terracotta:#101a2a;--bg-amber:#17243a;
+      --ink-primary:#f1f5fc;--ink-secondary:#c1ccdc;--ink-muted:#8292aa;
+      --glass-bg:rgba(10,16,27,.82);--glass-bg-strong:rgba(7,11,19,.96);
+      --glass-border:rgba(132,164,211,.12);--glass-hairline:rgba(143,171,211,.17);
+      --accent-terracotta:#8db7f2;--accent-amber:#b6a0e5;
+      --shadow-soft:0 26px 80px rgba(0,0,0,.58);--shadow-card:0 14px 40px rgba(0,0,0,.42);
+      color-scheme:dark;
+      background:
+        radial-gradient(ellipse at 8% 0%,rgba(25,53,91,.22),transparent 32%),
+        radial-gradient(ellipse at 94% 8%,rgba(48,34,76,.18),transparent 30%),
+        linear-gradient(145deg,#03050a 0%,#070b13 52%,#0a101b 100%);
+    }
+    body[data-theme="dark"] .ambient-layer{opacity:.28}
+    body[data-theme="dark"] .bokeh{opacity:.22;filter:blur(76px)}
+    body[data-theme="dark"] .topbar{background:rgba(7,11,19,.78);border-color:rgba(143,171,211,.12);box-shadow:0 16px 44px rgba(0,0,0,.3)}
+    body[data-theme="dark"] .brand-badge,body[data-theme="dark"] .lang-switcher,body[data-theme="dark"] .theme-toggle{
+      background:rgba(12,19,31,.9);border-color:rgba(143,171,211,.18);color:#eaf1fc;box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 10px 30px rgba(0,0,0,.25)
+    }
+    body[data-theme="dark"] .glass-icon{background:linear-gradient(145deg,#172943,#0b1423);border-color:rgba(143,171,211,.2);color:#9ec4fa}
+    body[data-theme="dark"] .hero{background:linear-gradient(125deg,rgba(10,16,27,.97),rgba(9,15,26,.94) 54%,rgba(15,20,35,.96));border-color:rgba(143,171,211,.15);box-shadow:0 30px 90px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,255,255,.035)}
+    body[data-theme="dark"] .hero::before{background:radial-gradient(ellipse at 82% 12%,rgba(89,125,184,.11),transparent 35%),radial-gradient(ellipse at 8% 100%,rgba(87,67,128,.10),transparent 42%)}
+    body[data-theme="dark"] .hero::after{border-color:rgba(139,173,224,.12);box-shadow:0 0 0 24px rgba(118,153,208,.025),0 0 0 52px rgba(118,153,208,.018)}
+    body[data-theme="dark"] .mirror-frame{background:linear-gradient(130deg,#121d30,#0a1220 52%,#172139);box-shadow:0 14px 38px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.08)}
+    body[data-theme="dark"] .mirror-frame::before{background:linear-gradient(180deg,rgba(26,40,62,.62),rgba(9,15,26,.46));border-color:rgba(157,184,224,.13)}
+    body[data-theme="dark"] .mirror-title{background:linear-gradient(120deg,#f0f5ff 0%,#a8c9fa 52%,#c3b2eb 100%);-webkit-background-clip:text;background-clip:text}
+    body[data-theme="dark"] .hero-subtitle,body[data-theme="dark"] .section-meta{color:#aebbd0}
+    body[data-theme="dark"] .inspiration-quote{background:rgba(8,13,22,.86);border-color:rgba(143,171,211,.14);box-shadow:0 16px 42px rgba(0,0,0,.34)}
+    body[data-theme="dark"] .quote-mark{color:rgba(142,181,240,.42)}
+    body[data-theme="dark"] .quote-author{color:#a8c9f7}
+    body[data-theme="dark"] .nav-pill,body[data-theme="dark"] .search-wrap,body[data-theme="dark"] .sort-select,body[data-theme="dark"] .favorites-toggle{
+      background:rgba(10,16,27,.9);border-color:rgba(143,171,211,.17);color:#c8d4e7;box-shadow:0 9px 28px rgba(0,0,0,.28)
+    }
+    body[data-theme="dark"] .nav-pill[aria-pressed="true"]{background:linear-gradient(135deg,#345b91,#514a80);color:#fff;border-color:rgba(170,199,243,.24)}
+    body[data-theme="dark"] .article-card,body[data-theme="dark"] .al10-card,body[data-theme="dark"] .tool-btn,body[data-theme="dark"] .lab-card,body[data-theme="dark"] .preview-card,body[data-theme="dark"] .reader-panel,body[data-theme="dark"] .science-universe,body[data-theme="dark"] .learning-ecosystem,body[data-theme="dark"] .al10-modal-card{
+      background:linear-gradient(145deg,rgba(12,19,31,.96),rgba(7,12,21,.98));color:#edf3fc;border-color:rgba(143,171,211,.15);box-shadow:0 16px 42px rgba(0,0,0,.34)
+    }
+    body[data-theme="dark"] .card-title,body[data-theme="dark"] .section-title,body[data-theme="dark"] .al10-lab-title{color:#f0f5fd}
+    body[data-theme="dark"] .card-summary,body[data-theme="dark"] .card-meta,body[data-theme="dark"] .al10-lab-copy{color:#aebbd0}
+    body[data-theme="dark"] .card-tag{background:rgba(113,153,213,.12);border-color:rgba(143,171,211,.17);color:#b9d2f5}
+    body[data-theme="dark"] .theme-toggle:hover,body[data-theme="dark"] .article-card:hover,body[data-theme="dark"] .al10-card:hover{border-color:rgba(153,190,245,.3);box-shadow:0 22px 55px rgba(0,0,0,.48)}
+    body[data-theme="dark"] input,body[data-theme="dark"] textarea,body[data-theme="dark"] select,body[data-theme="dark"] .al12-form input,body[data-theme="dark"] .al12-form textarea,body[data-theme="dark"] .al12-form select{
+      background:#080e18!important;color:#eaf1fc!important;border-color:rgba(143,171,211,.22)!important
+    }
+    body[data-theme="dark"] input::placeholder,body[data-theme="dark"] textarea::placeholder{color:#72839c}
+    body[data-theme="dark"] .editor-pro-fields,body[data-theme="dark"] .editor-toolbar{background:rgba(7,12,21,.97);border-color:rgba(143,171,211,.17)}
+    body[data-theme="dark"] .editor-toolbar button,body[data-theme="dark"] .editor-toolbar select,body[data-theme="dark"] .tool-btn{background:#101a2a;color:#dce8fa;border-color:rgba(143,171,211,.2)}
+    body[data-theme="dark"] .rich-editor{background:#080d16!important;color:#edf3fc!important;border-color:rgba(143,171,211,.2);box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
+    body[data-theme="dark"] .rich-editor blockquote{background:#111c2d;color:#dce8fa}
+    body[data-theme="dark"] .rich-editor td,body[data-theme="dark"] .rich-editor th{border-color:rgba(143,171,211,.24)}
+    body[data-theme="dark"] .al12-form label,body[data-theme="dark"] .al12-list,body[data-theme="dark"] .al12-result{color:#c1ccdc}
+    body[data-theme="dark"] .al12-node,body[data-theme="dark"] .al12-source{background:#101a2a;color:#c7d8f0;border-color:rgba(143,171,211,.2)}
+    body[data-theme="dark"] .al12-node.active{background:#345b91;color:#fff}
+    body[data-theme="dark"] .al12-result{background:#0b1422;border-color:rgba(143,171,211,.18)}
+    body[data-theme="dark"] .al12-btn.secondary{background:#111c2d;color:#c9d9f1;border-color:rgba(143,171,211,.2)}
+    body[data-theme="dark"] .admin-panel{color:#edf3fc}
+    @media(max-width:680px){
+      .page-shell{padding:14px 13px 56px}
+      .topbar{padding:8px;border-radius:18px;margin-bottom:22px}
+      .hero{padding:27px 21px;border-radius:24px}
+      .inspiration-quote{padding:19px 18px 18px 48px}
+      .quote-mark{left:14px}
+      .articles-grid{gap:14px}
+      .rich-editor{min-height:360px;padding:18px}
+    }
+    @media(prefers-reduced-motion:no-preference){
+      .hero,.inspiration-quote,.science-universe,.learning-ecosystem{animation:al14-enter .65s cubic-bezier(.2,.75,.25,1) both}
+      @keyframes al14-enter{from{opacity:.65;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="ambient-layer" aria-hidden="true"><canvas id="cometCanvas"></canvas><div class="bokeh bokeh--one"></div><div class="bokeh bokeh--two"></div><div class="bokeh bokeh--three"></div></div>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand-badge" href="#top" id="brandHome"><span class="glass-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></span><span id="brandTag">Editorial Archive</span></a>
+      <div class="topbar-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme" title="Switch colour theme"><span id="themeIcon">☾</span><span id="themeLabel">Dark mode</span></button>
+        <div class="lang-switcher" role="group" aria-label="Language switcher"><button class="lang-btn" type="button" data-lang="en" aria-pressed="true">ENG</button><button class="lang-btn" type="button" data-lang="uk" aria-pressed="false">UA</button></div>
+        <button class="google-signin-btn" type="button" id="googleSignInBtn"><span class="google-g" aria-hidden="true">G</span><span id="googleSignInLabel">Continue with Google</span></button>
+        <div class="account-chip" id="accountChip" hidden><span class="account-dot"></span><span id="accountEmail"></span><button type="button" id="accountSignOutBtn">Sign out</button></div>
+      </div>
+    </header>
+    <section class="hero" id="top"><div class="mirror-frame"><h1 class="mirror-title">Article Library</h1></div><p class="hero-subtitle" id="heroSubtitle"></p><span class="hero-monogram" aria-hidden="true">AL</span></section>
+    <section class="inspiration-quote" aria-label="Inspirational quote"><span class="quote-mark" aria-hidden="true">“</span><blockquote id="einsteinQuote">A happy person is so content with the present that they have no time to think about the future.</blockquote><div class="quote-author" id="quoteAuthor">— Attributed to Albert Einstein</div></section>
+
+    <section class="science-universe" id="scienceUniverse" aria-label="Science Universe">
+      <div class="al10-eyebrow"><span class="al10-live-dot"></span> ARTICLE LIBRARY · SCIENCE UNIVERSE</div>
+      <div class="al10-universe-head">
+        <div><h2>A library that opens<br>into a universe.</h2><p>One place to read, explore ideas, connect scientific fields and build your own knowledge map.</p></div>
+        <span class="al10-version">EDITION 13.0</span>
+      </div>
+      <div class="al10-grid">
+        <div class="al10-command">
+          <div class="al10-command-top"><strong>Research command</strong><span class="al10-shortcut">CTRL / ⌘ + K</span></div>
+          <div class="al10-search"><input id="al10Search" type="search" placeholder="Search a concept: black holes, memory, sleep…" aria-label="Search science topics"><button id="al10SearchBtn" type="button">Explore</button></div>
+          <div class="al10-topics"><button class="al10-topic" data-topic="black holes">Black holes</button><button class="al10-topic" data-topic="memory">Memory</button><button class="al10-topic" data-topic="exoplanets">Exoplanets</button><button class="al10-topic" data-topic="quantum physics">Quantum physics</button><button class="al10-topic" data-topic="sleep">Sleep science</button></div>
+          <div class="al10-command-hint" id="al10SearchHint" aria-live="polite">Search your published library and explore related learning tools.</div>
+        </div>
+        <aside class="al10-insight"><div><span class="al10-insight-label">A thought to explore</span><blockquote id="al10Insight">The universe is not only stranger than we imagine; it is full of connections we have not yet learned to see.</blockquote></div><small>Science begins with a better question.</small></aside>
+      </div>
+      <div class="al10-metrics"><div class="al10-metric"><b>01</b><span>Read deeply</span></div><div class="al10-metric"><b>02</b><span>Explore visually</span></div><div class="al10-metric"><b>03</b><span>Connect ideas</span></div></div>
+      <p class="al10-footnote">Your articles, Google sign-in and private author publishing workspace remain part of the platform.</p><p class="al10-footnote">Local-only drafts and profile data stay in this browser. ORION prepares prompts but does not call an AI model; Observatory opens trusted external portals; Community is a private notebook prototype.</p>
+    </section>
+    
+    <div class="al12-heading"><div><h3>Explore the Science Universe</h3><p>Twelve connected pillars · one personal science platform</p></div></div>
+    <section class="al10-labs al12-grid" aria-label="Twelve Science Universe destinations">
+      <button class="al10-lab" type="button" data-al10-open="orion"><span class="al10-lab-icon">✦</span><em>↗</em><b>ORION AI</b><small>Research assistant, study prompts and source-aware workflows.</small></button>
+      <button class="al10-lab" type="button" data-al10-open="cosmos"><span class="al10-lab-icon">✧</span><em>↗</em><b>COSMOS</b><small>Stars, orbits, exoplanets and space exploration.</small></button>
+      <button class="al10-lab" type="button" data-al10-open="neuro"><span class="al10-lab-icon">⌁</span><em>↗</em><b>NEUROVERSE</b><small>Neurons, memory, sleep and the living brain.</small></button>
+      <button class="al10-lab" type="button" data-al10-open="quantum"><span class="al10-lab-icon">◈</span><em>↗</em><b>QUANTUM FRONTIER</b><small>Particles, probability and quantum concepts.</small></button>
+      <button class="al10-lab" type="button" data-al10-open="graph"><span class="al10-lab-icon">⌘</span><em>↗</em><b>KNOWLEDGE GRAPH</b><small>Connect scientific ideas through an interactive concept map.</small></button>
+      <button class="al10-lab" type="button" data-al10-open="observatory"><span class="al10-lab-icon">◎</span><em>↗</em><b>GLOBAL OBSERVATORY</b><small>Trusted space and science organisations in one launchpad.</small></button>
+      <button class="al10-lab" type="button" data-al10-open="profile"><span class="al10-lab-icon">◉</span><em>↗</em><b>ACADEMIC PROFILE</b><small>Your interests, learning goals and local progress snapshot.</small></button>
+      <button class="al10-lab" type="button" data-al10-open="studio"><span class="al10-lab-icon">✎</span><em>↗</em><b>ARTICLE STUDIO PRO</b><small>Open the owner-only article publishing workspace.</small></button>
+      <button class="al10-lab" type="button" data-al10-open="conference"><span class="al10-lab-icon">◇</span><em>↗</em><b>SCIENCE CONFERENCE</b><small>Prepare a talk or poster proposal on your device.</small></button>
+      <button class="al10-lab" type="button" data-al10-open="experiment"><span class="al10-lab-icon">⚗</span><em>↗</em><b>EXPERIMENT BUILDER</b><small>Plan a safe classroom investigation and record variables.</small></button>
+      <button class="al10-lab" type="button" data-al10-open="encyclopedia"><span class="al10-lab-icon">▤</span><em>↗</em><b>ENCYCLOPEDIA + TIMELINE</b><small>Scientific concepts and key milestones in discovery history.</small></button>
+      <button class="al10-lab" type="button" data-al10-open="community"><span class="al10-lab-icon">✧</span><em>↗</em><b>RESEARCH COMMUNITY</b><small>Draft research ideas and discussion notes locally.</small></button>
+    </section>
+
+
+    <section class="library-tools" aria-label="Library tools">
+      <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="librarySearch" type="search" placeholder="Search articles, topics and tags…" autocomplete="off" aria-label="Search articles"></label>
+      <select id="sortArticles" class="sort-select" aria-label="Sort articles"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="az">Title A–Z</option></select>
+      <select id="readingLimit" class="sort-select" aria-label="Reading time"><option value="0">Any reading time</option><option value="5">Up to 5 min</option><option value="10">Up to 10 min</option><option value="15">Up to 15 min</option><option value="20">Up to 20 min</option><option value="30">Up to 30 min</option><option value="45">Up to 45 min</option><option value="60">Up to 60 min</option></select>
+      <button id="favoritesOnly" class="favorites-toggle" type="button" aria-pressed="false">☆ Favorites</button>
+    </section>
+    <nav class="category-nav" id="categoryNav" aria-label="Article categories"></nav>
+    <section class="feature-launcher" aria-label="Learning tools">
+      <div class="feature-launcher-head"><div><span class="feature-kicker">ARTICLE LIBRARY · LEARNING ECOSYSTEM</span><h2>Explore beyond the article.</h2></div><span class="feature-version">5.0</span></div>
+      <div class="feature-buttons">
+        <button type="button" class="feature-tile" data-open-lab="assistant"><span class="feature-icon">✦</span><span><strong>AI Study Assistant</strong><small>Understand · discuss · practise</small></span><b>↗</b></button>
+        <button type="button" class="feature-tile" data-open-lab="explorer"><span class="feature-icon">⌕</span><span><strong>Science Explorer</strong><small>Explore scientific concepts</small></span><b>↗</b></button>
+        <button type="button" class="feature-tile" data-open-lab="universe"><span class="feature-icon">◉</span><span><strong>3D Universe</strong><small>Interactive astronomy model</small></span><b>↗</b></button>
+        <button type="button" class="feature-tile" data-open-lab="neuro"><span class="feature-icon">⌁</span><span><strong>Neuro Lab</strong><small>Explore a neuron</small></span><b>↗</b></button>
+        <button type="button" class="feature-tile" data-open-lab="formula"><span class="feature-icon">∑</span><span><strong>Formula Lab</strong><small>Calculate and learn</small></span><b>↗</b></button>
+        <button type="button" class="feature-tile" data-open-lab="progress"><span class="feature-icon">▤</span><span><strong>My Learning</strong><small>Reading history & collections</small></span><b>↗</b></button>
+      </div>
+    </section>
+    <section class="member-note" id="memberNote"><div><strong>Free public library</strong><span>Read published articles and explore the open science tools without an account.</span></div><div><strong>Free member account</strong><span>Sign in with Google to unlock your vocabulary, reading history and personal collections.</span></div></section>
+    <main><div class="section-bar"><h2 class="section-title" id="sectionTitle"></h2><span class="section-meta" id="sectionMeta"></span></div><div class="articles-grid" id="articlesGrid"></div></main>
+
+    <section class="admin-panel" id="adminPanel" aria-label="Private author access">
+      <h2 id="adminHeading">Administrator access</h2>
+      <div class="admin-row" id="adminLoginFields">
+        <input id="adminEmail" type="email" autocomplete="username" placeholder="Administrator email" aria-label="Administrator email">
+        <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Password" aria-label="Administrator password">
+        <button type="button" id="adminLoginBtn">Sign in</button>
+      </div>
+      <div class="admin-row" id="adminSignedIn" hidden>
+        <span id="adminSignedInLabel">Signed in as administrator</span>
+        <button type="button" id="adminLogoutBtn">Sign out</button>
+      </div>
+      <div class="admin-status" id="adminStatus" role="status" aria-live="polite">Only the library owner can add articles.</div>
+    </section>
+    <section class="upload-studio" id="uploadStudio" aria-labelledby="uploadHeading" hidden>
+      <h2 id="uploadHeading">Article editor</h2>
+      <p id="uploadIntro">Write directly, format your text, choose a cover and preview the publication before publishing.</p>
+      <div class="studio-layout">
+        <div class="studio-main">
+          <label class="field-label" for="newArticleTitle">Article title</label><input id="newArticleTitle" type="text" placeholder="Give your article a clear title" aria-label="Article title">
+          <label class="field-label" for="newArticleCategory">Category</label><select id="newArticleCategory" aria-label="Article category"><option value="psychology">Psychology</option><option value="neurobiology">Neurobiology</option><option value="astrophysics">Astrophysics</option><option value="leisure">Leisure Articles</option></select>
+          <label class="field-label" for="newArticleSummary">Short description for the article card</label><textarea id="newArticleSummary" rows="3" placeholder="A short introduction that appears below the title…"></textarea>
+          <label class="field-label" for="newArticleKeywords">Keywords (separate with commas)</label><input id="newArticleKeywords" type="text" placeholder="e.g. neuroscience, memory, sleep">
+          <div class="editor-pro-fields"><label class="field-label" for="articleAuthorLine">Author / byline</label><input id="articleAuthorLine" type="text" placeholder="Your name or publication name"><label class="field-label" for="articleSources">References / source links</label><textarea id="articleSources" rows="3" placeholder="Paste source URLs, one per line. Add full bibliographic details in the article body."></textarea><label class="field-label" for="articleDisclosure">Editorial note (optional)</label><input id="articleDisclosure" type="text" placeholder="e.g. Educational article; sources listed at the end."></div>
+          <div class="editor-metrics" aria-live="polite"><span id="wordCount">0 words</span><span id="readingEstimate">About 1 min read</span><span id="draftStatus">Not saved yet</span></div>
+          <label class="field-label">Cover image</label><div class="cover-picker"><img id="coverPreview" alt="Cover preview" hidden><span id="coverHint">Choose a cover from your device.</span><input id="coverImageInput" type="file" accept="image/*" hidden><button type="button" id="chooseCoverBtn">Choose cover</button><button type="button" id="removeCoverBtn">Remove</button></div>
+          <label class="field-label">Article text</label>
+          <div class="editor-toolbar" role="toolbar" aria-label="Text formatting">
+            <select id="formatBlock" aria-label="Text style"><option value="p">Paragraph</option><option value="h2">Heading 2</option><option value="h3">Heading 3</option><option value="h4">Heading 4</option><option value="blockquote">Quote</option><option value="pre">Code block</option></select>
+            <select id="fontFamily" aria-label="Font family"><option value="Georgia">Georgia</option><option value="Arial">Arial</option><option value="Verdana">Verdana</option><option value="'Times New Roman'">Times New Roman</option><option value="'Courier New'">Courier New</option><option value="'Palatino Linotype'">Palatino</option><option value="'Trebuchet MS'">Trebuchet</option><option value="'Garamond'">Garamond</option><option value="'Bookman Old Style'">Bookman</option><option value="'Lucida Sans Unicode'">Lucida Sans</option><option value="'Comic Sans MS'">Comic Sans</option><option value="'Brush Script MT'">Script</option></select>
+            <select id="fontSize" aria-label="Text size"><option value="3">Normal</option><option value="1">Tiny</option><option value="2">Small</option><option value="3">Normal</option><option value="4">Large</option><option value="5">Extra large</option><option value="6">Display</option><option value="7">Poster</option></select>
+            <button class="tool-btn" type="button" data-cmd="bold" title="Bold"><b>B</b></button><button class="tool-btn" type="button" data-cmd="italic" title="Italic"><i>I</i></button><button class="tool-btn" type="button" data-cmd="underline" title="Underline"><u>U</u></button><button class="tool-btn" type="button" data-cmd="strikeThrough" title="Strikethrough"><s>S</s></button>
+            <button class="tool-btn" type="button" data-cmd="insertUnorderedList" title="Bulleted list">• List</button><button class="tool-btn" type="button" data-cmd="insertOrderedList" title="Numbered list">1. List</button><button class="tool-btn" type="button" id="dashedBtn" title="Dashed underline">Dashed</button><button class="tool-btn" type="button" id="highlightBtn" title="Highlight">Highlight</button><button class="tool-btn" type="button" id="quoteBtn" title="Quote">❝ Quote</button><button class="tool-btn" type="button" id="linkBtn" title="Insert link">Link</button><button class="tool-btn" type="button" id="footnoteBtn" title="Insert footnote marker">Footnote</button><button class="tool-btn" type="button" id="tableBtn" title="Insert table">Table</button><button class="tool-btn" type="button" data-cmd="superscript" title="Superscript">x²</button><button class="tool-btn" type="button" data-cmd="subscript" title="Subscript">x₂</button><button class="tool-btn" type="button" data-cmd="insertHorizontalRule" title="Divider">—</button><button class="tool-btn" type="button" id="textColorBtn" title="Text colour">A Colour</button><button class="tool-btn" type="button" id="removeFormatBtn" title="Clear formatting">Clear format</button><button class="tool-btn" type="button" id="alignLeftBtn" title="Align left">⇤</button><button class="tool-btn" type="button" id="alignCenterBtn" title="Align centre">↔</button><button class="tool-btn" type="button" id="alignRightBtn" title="Align right">⇥</button><button class="tool-btn" type="button" id="insertImageBtn" title="Insert image">Image</button><button class="tool-btn" type="button" data-cmd="undo" title="Undo">↶</button><button class="tool-btn" type="button" data-cmd="redo" title="Redo">↷</button>
+          </div>
+          <div id="articleEditor" class="rich-editor" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="Start writing your article here…"></div>
+          <input id="articleImageInput" type="file" accept="image/*" multiple hidden>
+          <div class="upload-actions"><button class="upload-btn secondary" type="button" id="chooseImageLabel">＋ Add images to article</button><span class="upload-status" id="imageUploadStatus" role="status" aria-live="polite"></span></div>
+          <div class="gallery-preview" id="articleImagePreview" aria-label="Selected article images"></div>
+          <div class="studio-actions"><button class="upload-btn secondary" type="button" id="saveLocalDraftBtn">Save draft on this device</button><button class="upload-btn secondary" type="button" id="exportArticleBtn">Export article</button><button class="upload-btn" type="button" id="saveImageArticle">Publish article</button><button class="upload-btn secondary cancel-edit" type="button" id="cancelEditBtn">Cancel editing</button></div>
+        </div>
+        <aside class="studio-preview"><span class="field-label">Live preview</span><div class="preview-card"><img id="liveCover" alt="Article cover preview" hidden><div class="preview-placeholder" id="liveCoverPlaceholder">Your cover will appear here</div><div class="preview-copy"><small id="liveCategory">Category</small><h3 id="liveTitle">Your article title</h3><p id="liveSummary">Your short description will appear here.</p></div></div><div class="preview-reading"><h4>Article preview</h4><div id="liveBody">Your formatted article text will appear here as you write.</div></div></aside>
+      </div>
+    </section>
+    <footer class="footer-note"><span id="footerCopy"></span><span id="footerHint"></span></footer>
+  </div>
+  <div class="reader-backdrop" id="readerBackdrop" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <article class="reader-panel" id="readerPanel"><div class="reader-toolbar"><button class="back-link" type="button" id="readerBackBtn"><span aria-hidden="true">←</span><span id="backLabel">Back</span></button><button class="close-btn" type="button" id="readerCloseBtn" aria-label="Close article"><span id="closeLabel">Close</span><span aria-hidden="true">Esc</span></button></div>
+      <div class="reader-kicker" id="readerCategory"></div><h2 class="reader-title" id="readerTitle"></h2><div class="reader-meta" id="readerMeta"></div><p class="reader-lead" id="readerLead"></p><div class="editor-note" id="readerEditorNote"></div><div class="reader-body" id="readerBody"></div>
+    </article>
+  </div>
+
+  <div class="reader-tools-fixed" id="readerToolsFixed" hidden>
+    <button class="reader-tool-btn" type="button" id="readingTimeBtn" aria-label="Reading time">◷ <span id="readingTimeValue">0 min left</span></button>
+    <button class="reader-tool-btn" type="button" id="vocabOpenBtn">♡ <span id="vocabCount">My words · 0</span></button>
+  </div>
+  <section class="vocab-panel" id="vocabPanel" aria-label="My vocabulary" aria-live="polite">
+    <div class="vocab-head"><h3>My vocabulary</h3><button class="vocab-close" id="vocabCloseBtn" aria-label="Close vocabulary">×</button></div>
+    <p class="vocab-hint">Tap an English word in an article to translate it. Save useful words here for later revision.</p>
+    <div id="vocabList"></div>
+  </section>
+  <section class="word-translation" id="wordTranslation" aria-live="polite">
+    <strong id="translationWord"></strong><span class="translation-result" id="translationResult">Looking up translation…</span>
+    <div class="translation-actions"><button id="saveTranslatedWordBtn" type="button">＋ Add to my words</button><button id="closeTranslationBtn" type="button">Close</button></div>
+  </section>
+
+<div class="lab-backdrop" id="labBackdrop" role="dialog" aria-modal="true" aria-labelledby="labTitle"><div class="lab-window"><div class="lab-top"><h2 id="labTitle">Learning Lab</h2><button type="button" class="lab-close" id="labClose" aria-label="Close">×</button></div><p class="lab-sub" id="labSubtitle"></p><div id="labContent"></div></div></div>
+
+
+  <div class="al10-modal" id="al10Modal" role="dialog" aria-modal="true" aria-labelledby="al10ModalTitle">
+    <div class="al10-modal-card"><div class="al10-modal-head"><h2 id="al10ModalTitle">Science destination</h2><button class="al10-modal-close" id="al10ModalClose" type="button" aria-label="Close">×</button></div><div id="al10ModalBody"></div></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+<script>
+(async function(){
+const UI_COPY={
+en:{brandTag:"Editorial Archive",heroSubtitle:"Long-form essays on mind, brain, sky, and unhurried life. Switch categories or read in a quiet side column.",allCategories:"All Essays",sectionMeta:c=>`${c} ${c===1?"article":"articles"}`,readCue:"Read essay",back:"Back to shelf",close:"Close",editorLabel:"Editor's note",readTime:m=>`${m} min read`,footerCopy:"Article Library — bilingual reading room in English and Ukrainian.",footerHint:"Press Esc to close the reader.",uploadHeading:"Add your own article",uploadIntro:"Choose one or more photos from your gallery. The first image will be used for text recognition; all selected images can appear inside your saved article.",chooseImage:"＋ Choose images from gallery",saveArticle:"Save article",titlePlaceholder:"Article title",textPlaceholder:"The text recognized from your image will appear here. You can correct it before saving.",categories:{psychology:"Psychology",neurobiology:"Neurobiology",astrophysics:"Astrophysics",leisure:"Leisure Articles"}},
+uk:{brandTag:"Редакційний архів",heroSubtitle:"Тексти про розум, мозок, небо та неспішне життя. Обирайте розділ або читайте в тихому бічному вікні.",allCategories:"Усі статті",sectionMeta:c=>c===1?"1 стаття":c>=2&&c<=4?`${c} статті`:`${c} статей`,readCue:"Читати текст",back:"До добірки",close:"Закрити",editorLabel:"Нотатка редактора",readTime:m=>`${m} хв читання`,footerCopy:"Article Library — двомовна читальня українською та англійською.",footerHint:"Натисніть Esc, щоб закрити читання.",uploadHeading:"Додайте власну статтю",uploadIntro:"Оберіть одне або кілька фото з галереї. З першого зображення буде розпізнано текст, а всі вибрані зображення можна буде показати в самій статті.",chooseImage:"＋ Обрати фото з галереї",saveArticle:"Зберегти статтю",titlePlaceholder:"Назва статті",textPlaceholder:"Розпізнаний із зображення текст з’явиться тут. Перевірте й відредагуйте його перед збереженням.",categories:{psychology:"Психологія",neurobiology:"Нейробіологія",astrophysics:"Астрофізика",leisure:"Розважальні статті"}}
+};
+const SUPABASE_URL="https://uohcgtzgmcttwuavjkgs.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_eessbw7EFuigRuO0NvL77Q_e5ZYdzIU";
+// Only this verified owner account can see the publishing studio. Reader accounts never receive admin rights.
+const ADMIN_EMAILS=["fhngdrgjthyb@gmail.com"];
+const supabase = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+function isAdminSession(session){return !!(session?.user?.email && ADMIN_EMAILS.includes(session.user.email.toLowerCase()));}
+let ARTICLES=[];
+try{const saved=JSON.parse(localStorage.getItem("article-library-user-articles")||"[]");if(Array.isArray(saved))ARTICLES=saved;}catch(error){ARTICLES=[];}
+let currentSession=null;
+let editingArticleId=null;
+
+let FAVORITES=new Set();
+try{FAVORITES=new Set(JSON.parse(localStorage.getItem("article-library-favorites")||"[]"));}catch(e){}
+const state={lang:"en",category:"all",activeArticleId:null,lastFocusedCard:null,query:"",sort:"newest",readingLimit:0,favoritesOnly:false};
+const el={brandTag:document.getElementById("brandTag"),heroSubtitle:document.getElementById("heroSubtitle"),categoryNav:document.getElementById("categoryNav"),sectionTitle:document.getElementById("sectionTitle"),sectionMeta:document.getElementById("sectionMeta"),articlesGrid:document.getElementById("articlesGrid"),footerCopy:document.getElementById("footerCopy"),footerHint:document.getElementById("footerHint"),readerBackdrop:document.getElementById("readerBackdrop"),readerPanel:document.getElementById("readerPanel"),readerBackBtn:document.getElementById("readerBackBtn"),readerCloseBtn:document.getElementById("readerCloseBtn"),backLabel:document.getElementById("backLabel"),closeLabel:document.getElementById("closeLabel"),readerCategory:document.getElementById("readerCategory"),readerTitle:document.getElementById("readerTitle"),readerMeta:document.getElementById("readerMeta"),readerLead:document.getElementById("readerLead"),readerEditorNote:document.getElementById("readerEditorNote"),readerBody:document.getElementById("readerBody")};
+const CATEGORY_KEYS=["all","psychology","neurobiology","astrophysics","leisure"];
+function getFilteredArticles(){
+ let items=state.category==="all"?ARTICLES.slice():ARTICLES.filter(a=>a.category===state.category);
+ const q=state.query.trim().toLocaleLowerCase();
+ if(q)items=items.filter(a=>{const hay=[a.title?.en,a.title?.uk,a.summary?.en,a.summary?.uk,a.category,a.keywords,a.tags?.join(" "),...(a.paragraphs?.en||[]),...(a.paragraphs?.uk||[])].join(" ").toLocaleLowerCase();return hay.includes(q)});
+ if(state.favoritesOnly)items=items.filter(a=>FAVORITES.has(String(a.id)));
+ if(state.readingLimit)items=items.filter(a=>(Number(a.minutes)||1)<=state.readingLimit);
+ items.sort((a,b)=>{if(state.sort==="az")return String(a.title?.[state.lang]||"").localeCompare(String(b.title?.[state.lang]||""));const da=new Date(a.createdAt||a.rawDate||0).getTime()||0,db=new Date(b.createdAt||b.rawDate||0).getTime()||0;return state.sort==="oldest"?da-db:db-da});
+ return items;
+}
+function esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function toggleFavorite(id){const key=String(id);if(FAVORITES.has(key))FAVORITES.delete(key);else FAVORITES.add(key);localStorage.setItem("article-library-favorites",JSON.stringify([...FAVORITES]));renderGrid(false);}
+function coverFor(article){return article.cover||article.images?.[0]||"";}
+function renderNav(){const copy=UI_COPY[state.lang];el.categoryNav.innerHTML="";CATEGORY_KEYS.forEach(key=>{const count=key==="all"?ARTICLES.length:ARTICLES.filter(a=>a.category===key).length;const label=key==="all"?copy.allCategories:copy.categories[key];const btn=document.createElement("button");btn.type="button";btn.className="nav-pill";btn.dataset.category=key;btn.setAttribute("aria-pressed",String(state.category===key));btn.innerHTML=`<span>${label}</span><span class="pill-count">${count}</span>`;btn.addEventListener("click",()=>selectCategory(key));el.categoryNav.appendChild(btn)})}
+function renderGrid(animate=false){
+ const copy=UI_COPY[state.lang],items=getFilteredArticles();
+ el.sectionTitle.textContent=state.favoritesOnly?(state.lang==="uk"?"Обране":"Favorites"):(state.category==="all"?copy.allCategories:copy.categories[state.category]);
+ el.sectionMeta.textContent=copy.sectionMeta(items.length);
+ const applyCards=()=>{
+  el.articlesGrid.innerHTML="";
+  if(!items.length){el.articlesGrid.innerHTML=`<div class="empty-state">${state.lang==="uk"?"Нічого не знайдено. Спробуйте змінити пошуковий запит або фільтр.":"No articles found. Try another search or filter."}</div>`;return;}
+  items.forEach(article=>{
+   const card=document.createElement("article");card.className="article-card";card.tabIndex=0;card.setAttribute("role","button");card.setAttribute("aria-label",`${article.title?.[state.lang]||"Article"} — ${copy.readCue}`);
+   const cover=coverFor(article);const bg=cover?`background-image:url('${esc(cover).replace(/\'/g,"%27")}')`:"";
+   const tags=(article.tags||String(article.keywords||"").split(/[;,]/).filter(Boolean)).slice(0,4);
+   card.innerHTML=`<div class="card-cover" style="${bg}"><span class="card-cover-label">${esc(copy.categories[article.category]||article.category||"Article")}</span></div><button class="favorite-btn" type="button" aria-label="${FAVORITES.has(String(article.id))?"Remove from favorites":"Add to favorites"}" aria-pressed="${FAVORITES.has(String(article.id))}">${FAVORITES.has(String(article.id))?"★":"☆"}</button><div class="card-content"><div class="card-top"><span class="card-cat">${esc(copy.categories[article.category]||article.category||"Article")}</span><span class="card-readtime">${copy.readTime(article.minutes||1)}</span></div><h3 class="card-title">${esc(article.title?.[state.lang]||article.title?.en||article.title?.uk||"")}</h3><p class="card-summary">${esc(article.summary?.[state.lang]||article.summary?.en||article.summary?.uk||"")}</p><div class="card-tags">${tags.map(t=>`<span class="card-tag">${esc(String(t).trim())}</span>`).join("")}</div><div class="card-footer"><span>${esc(article.author?.[state.lang]||article.author?.en||"Article Library")} · ${esc(article.date?.[state.lang]||article.date?.en||"")}</span><span class="read-cue">${copy.readCue} <span aria-hidden="true">→</span></span></div></div>`;
+   card.querySelector(".favorite-btn").addEventListener("click",e=>{e.stopPropagation();toggleFavorite(article.id)});
+   card.addEventListener("click",()=>openReader(article.id,card));card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openReader(article.id,card)}});
+   el.articlesGrid.appendChild(card);
+  });
+ };
+ if(!animate){applyCards();return;}el.articlesGrid.classList.add("is-switching");window.setTimeout(()=>{applyCards();el.articlesGrid.classList.remove("is-switching")},120);
+}
+function renderReader(){if(!state.activeArticleId)return;const article=ARTICLES.find(a=>a.id===state.activeArticleId);if(!article)return;const copy=UI_COPY[state.lang];
+  let adminActions=document.getElementById("readerAdminActions");
+  if(!adminActions){adminActions=document.createElement("div");adminActions.id="readerAdminActions";adminActions.className="reader-admin-actions";el.readerCloseBtn.parentNode.insertBefore(adminActions,el.readerCloseBtn);}
+  adminActions.innerHTML="";
+  if(isAdminSession(currentSession) && article.owner_id===currentSession.user.id){
+    const editBtn=document.createElement("button");editBtn.type="button";editBtn.textContent=state.lang==="uk"?"Редагувати":"Edit";editBtn.addEventListener("click",()=>startEditArticle(article.id));
+    const deleteBtn=document.createElement("button");deleteBtn.type="button";deleteBtn.className="danger";deleteBtn.textContent=state.lang==="uk"?"Видалити":"Delete";deleteBtn.addEventListener("click",()=>deleteArticle(article.id));
+    adminActions.append(editBtn,deleteBtn);
+  }
+  let readerCover=document.getElementById("readerCover");if(readerCover)readerCover.remove();const cover=coverFor(article);if(cover){readerCover=document.createElement("img");readerCover.id="readerCover";readerCover.className="reader-cover";readerCover.src=cover;readerCover.loading="lazy";readerCover.decoding="async";readerCover.alt=article.title?.[state.lang]||"Article cover";el.readerCategory.parentNode.insertBefore(readerCover,el.readerCategory.nextSibling);}
+  let tagBox=document.getElementById("readerTags");if(tagBox)tagBox.remove();const tags=(article.tags||String(article.keywords||"").split(/[;,]/).filter(Boolean));if(tags.length){tagBox=document.createElement("div");tagBox.id="readerTags";tagBox.className="reader-tags";tagBox.innerHTML=tags.map(t=>`<span>${esc(String(t).trim())}</span>`).join("");el.readerLead.parentNode.insertBefore(tagBox,el.readerLead);}
+  el.backLabel.textContent=copy.back;el.closeLabel.textContent=copy.close;el.readerCategory.textContent=copy.categories[article.category]||article.category;el.readerTitle.textContent=article.title[state.lang]||article.title.en||article.title.uk;el.readerMeta.innerHTML=`<span>${article.author[state.lang]}</span><span>${article.date[state.lang]}</span><span>${copy.readTime(article.minutes)}</span>`;el.readerLead.textContent=article.summary[state.lang];el.readerEditorNote.innerHTML=`<strong>${copy.editorLabel}:</strong> ${article.editorNote[state.lang]}`;const readerParagraphs=article.paragraphs?.[state.lang]||article.paragraphs?.en||article.paragraphs?.uk||[];el.readerBody.innerHTML=window.DOMPurify?DOMPurify.sanitize(article.html||readerParagraphs.map(t=>`<p>${esc(t)}</p>`).join("")):(readerParagraphs.map(t=>`<p>${esc(t)}</p>`).join(""));if(article.images&&article.images.length){const gallery=document.createElement("div");gallery.className="reader-gallery";article.images.forEach((src,i)=>{const img=document.createElement("img");img.src=src;img.loading="lazy";img.decoding="async";img.alt=`Article illustration ${i+1}`;gallery.appendChild(img)});el.readerBody.appendChild(gallery)}}
+function syncChrome(){const copy=UI_COPY[state.lang];document.documentElement.lang=state.lang;el.brandTag.textContent=copy.brandTag;el.heroSubtitle.textContent=copy.heroSubtitle;el.footerCopy.textContent=copy.footerCopy;el.footerHint.textContent=copy.footerHint;document.getElementById("uploadHeading").textContent=copy.uploadHeading;document.getElementById("uploadIntro").textContent=copy.uploadIntro;document.getElementById("chooseImageLabel").textContent=copy.chooseImage;document.getElementById("saveImageArticle").textContent=copy.saveArticle;document.getElementById("newArticleTitle").placeholder=copy.titlePlaceholder;document.getElementById("librarySearch").placeholder=state.lang==="uk"?"Пошук статей, тем і тегів…":"Search articles, topics and tags…";document.getElementById("sortArticles").options[0].text=state.lang==="uk"?"Спочатку нові":"Newest first";document.getElementById("sortArticles").options[1].text=state.lang==="uk"?"Спочатку старі":"Oldest first";document.getElementById("sortArticles").options[2].text=state.lang==="uk"?"Назва А–Я":"Title A–Z";document.getElementById("einsteinQuote").textContent="A happy person is so content with the present that they have no time to think about the future.";document.getElementById("quoteAuthor").textContent=state.lang==="uk"?"— Альберт Ейнштейн":"— Attributed to Albert Einstein";const rl=document.getElementById("readingLimit");const readingLabels=state.lang==="uk"?["Будь-який час читання","До 5 хв","До 10 хв","До 15 хв","До 20 хв","До 30 хв","До 45 хв","До 60 хв"]:["Any reading time","Up to 5 min","Up to 10 min","Up to 15 min","Up to 20 min","Up to 30 min","Up to 45 min","Up to 60 min"];Array.from(rl.options).forEach((o,i)=>o.text=readingLabels[i]);document.getElementById("favoritesOnly").textContent=state.favoritesOnly?(state.lang==="uk"?"★ Обране":"★ Favorites"):(state.lang==="uk"?"☆ Обране":"☆ Favorites");document.querySelectorAll(".lang-btn").forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.lang===state.lang)))}
+function selectCategory(category){if(state.category===category)return;state.category=category;renderNav();renderGrid(true)}
+
+// Click-to-translate vocabulary for English articles (English → Ukrainian).
+const VOCAB_KEY="article-library-vocabulary-v1";
+let savedVocabulary=[];let selectedVocabularyWord=null;let translationCache={};
+try{savedVocabulary=JSON.parse(localStorage.getItem(VOCAB_KEY)||"[]");if(!Array.isArray(savedVocabulary))savedVocabulary=[];}catch(e){savedVocabulary=[];}
+function persistVocabulary(){try{localStorage.setItem(VOCAB_KEY,JSON.stringify(savedVocabulary));}catch(e){}renderVocabulary();}
+function renderVocabulary(){const list=document.getElementById("vocabList");if(!list)return;document.getElementById("vocabCount").textContent=`My words · ${savedVocabulary.length}`;list.innerHTML=savedVocabulary.length?savedVocabulary.map((item,i)=>`<div class="vocab-item"><div><strong>${esc(item.word)}</strong><small>${esc(item.translation||"Translation unavailable")}</small></div><button class="vocab-remove" type="button" data-vocab-remove="${i}" aria-label="Remove ${esc(item.word)}">×</button></div>`).join(""):'<p class="vocab-hint">Your saved words will appear here.</p>';}
+function tokenizeReaderText(){const root=document.getElementById("readerBody");if(!root)return;const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(node){if(!node.nodeValue.trim()||node.parentElement.closest("a,button,script,style,.word-token"))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT;}});const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);nodes.forEach(node=>{const fragment=document.createDocumentFragment();node.nodeValue.split(/([A-Za-z]+(?:['’-][A-Za-z]+)?)/g).forEach(part=>{if(/^[A-Za-z]+(?:['’-][A-Za-z]+)?$/.test(part)){const span=document.createElement("span");span.className="word-token";span.tabIndex=0;span.dataset.word=part.toLowerCase();span.textContent=part;span.setAttribute("role","button");span.setAttribute("aria-label",`Translate ${part} into Ukrainian`);fragment.appendChild(span);}else fragment.appendChild(document.createTextNode(part));});node.parentNode.replaceChild(fragment,node);});}
+async function lookupWord(word){if(translationCache[word])return translationCache[word];const response=await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(word)}&langpair=en|uk`);if(!response.ok)throw new Error("Translation service unavailable");const data=await response.json();const translated=data?.responseData?.translatedText;if(!translated||data.responseStatus!==200)throw new Error("No translation found");translationCache[word]=translated;return translated;}
+async function showWordTranslation(word){selectedVocabularyWord=word;const panel=document.getElementById("wordTranslation");document.getElementById("translationWord").textContent=word;document.getElementById("translationResult").textContent="Шукаю переклад…";document.getElementById("saveTranslatedWordBtn").textContent=savedVocabulary.some(x=>x.word===word)?"✓ Already saved":"＋ Add to my words";panel.classList.add("is-open");try{const translation=await lookupWord(word);if(selectedVocabularyWord===word)document.getElementById("translationResult").textContent=translation;}catch(e){if(selectedVocabularyWord===word)document.getElementById("translationResult").textContent="Не вдалося отримати переклад. Спробуйте ще раз пізніше.";}}
+function saveSelectedWord(){if(!requireMember("My vocabulary"))return;if(!selectedVocabularyWord)return;const translation=document.getElementById("translationResult").textContent;if(!savedVocabulary.some(x=>x.word===selectedVocabularyWord)){savedVocabulary.unshift({word:selectedVocabularyWord,translation:translation,addedAt:new Date().toISOString()});persistVocabulary();}document.getElementById("saveTranslatedWordBtn").textContent="✓ Saved";}
+document.getElementById("readerBody").addEventListener("click",e=>{const word=e.target.closest(".word-token");if(word)showWordTranslation(word.dataset.word);});
+document.getElementById("readerBody").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("word-token")){e.preventDefault();showWordTranslation(e.target.dataset.word);}});
+document.getElementById("saveTranslatedWordBtn").addEventListener("click",saveSelectedWord);
+document.getElementById("closeTranslationBtn").addEventListener("click",()=>document.getElementById("wordTranslation").classList.remove("is-open"));
+document.getElementById("vocabOpenBtn").addEventListener("click",()=>{if(!requireMember("My vocabulary"))return;document.getElementById("vocabPanel").classList.toggle("is-open")});
+document.getElementById("vocabCloseBtn").addEventListener("click",()=>document.getElementById("vocabPanel").classList.remove("is-open"));
+document.getElementById("vocabList").addEventListener("click",e=>{const btn=e.target.closest("[data-vocab-remove]");if(btn){savedVocabulary.splice(Number(btn.dataset.vocabRemove),1);persistVocabulary();}});
+function updateReadingTime(){const body=document.getElementById("readerBody");const words=(body?.innerText||"").trim().split(/\s+/).filter(Boolean).length;readerTotalWords=words;const mins=Math.max(1,Math.ceil(words/200));document.getElementById("readingTimeValue").textContent=`${mins} min left`;}
+renderVocabulary();
+let readerScrollFrame=0,readerTotalWords=0;
+function refreshReaderWordTotal(){readerTotalWords=(el.readerBody.innerText||"").trim().split(/\s+/).filter(Boolean).length;}
+el.readerPanel.addEventListener("scroll",()=>{if(readerScrollFrame)return;readerScrollFrame=requestAnimationFrame(()=>{readerScrollFrame=0;const max=el.readerPanel.scrollHeight-el.readerPanel.clientHeight;const progress=max>0?Math.min(1,Math.max(0,el.readerPanel.scrollTop/max)):0;const remaining=Math.max(0,Math.ceil(readerTotalWords*(1-progress)/200));document.getElementById("readingTimeValue").textContent=remaining?`${remaining} min left`:"Almost done";});},{passive:true});
+
+function openReader(articleId,triggerEl){state.activeArticleId=articleId;state.lastFocusedCard=triggerEl||null;renderReader();tokenizeReaderText();updateReadingTime();refreshReaderWordTotal();document.getElementById("readerToolsFixed").hidden=false;el.readerBackdrop.classList.add("is-open");el.readerPanel.scrollTop=0;document.body.style.overflow="hidden";el.readerCloseBtn.focus()}
+function closeReader(){if(!state.activeArticleId)return;state.activeArticleId=null;el.readerBackdrop.classList.remove("is-open");document.getElementById("readerToolsFixed").hidden=true;document.getElementById("vocabPanel").classList.remove("is-open");document.getElementById("wordTranslation").classList.remove("is-open");document.body.style.overflow="";if(state.lastFocusedCard&&typeof state.lastFocusedCard.focus==="function")state.lastFocusedCard.focus();state.lastFocusedCard=null}
+document.querySelectorAll(".lang-btn").forEach(btn=>btn.addEventListener("click",()=>{const nextLang=btn.dataset.lang;if(nextLang===state.lang)return;state.lang=nextLang;document.getElementById("readerBackdrop").addEventListener("click",e=>{if(e.target.id==="readerBackdrop"){document.getElementById("readerToolsFixed").hidden=true;document.getElementById("vocabPanel").classList.remove("is-open");document.getElementById("wordTranslation").classList.remove("is-open");}});
+syncChrome();renderNav();renderGrid(true);renderReader()}));
+const searchInput=document.getElementById("librarySearch"),sortSelect=document.getElementById("sortArticles"),favoritesToggle=document.getElementById("favoritesOnly");
+searchInput.addEventListener("input",()=>{state.query=searchInput.value;renderGrid(true)});
+sortSelect.addEventListener("change",()=>{state.sort=sortSelect.value;renderGrid(true)});
+document.getElementById("readingLimit").addEventListener("change",e=>{state.readingLimit=Number(e.target.value)||0;renderGrid(true)});
+favoritesToggle.addEventListener("click",()=>{state.favoritesOnly=!state.favoritesOnly;favoritesToggle.setAttribute("aria-pressed",String(state.favoritesOnly));favoritesToggle.textContent=state.favoritesOnly?(state.lang==="uk"?"★ Обране":"★ Favorites"):(state.lang==="uk"?"☆ Обране":"☆ Favorites");renderGrid(true)});
+
+el.readerCloseBtn.addEventListener("click",closeReader);el.readerBackBtn.addEventListener("click",closeReader);
+el.readerBackdrop.addEventListener("click",event=>{if(event.target===el.readerBackdrop)closeReader()});
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&state.activeArticleId)closeReader()});
+
+const imageInput=document.getElementById("articleImageInput"),imagePreview=document.getElementById("articleImagePreview"),uploadStatus=document.getElementById("imageUploadStatus"),editor=document.getElementById("articleEditor");
+let selectedImages=[],coverDataUrl="",coverWasRemoved=false;
+function fileToCompressedDataUrl(file,max=1500){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=reject;reader.onload=()=>{const img=new Image();img.onerror=reject;img.onload=()=>{const scale=Math.min(1,max/Math.max(img.width,img.height));const canvas=document.createElement("canvas");canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL("image/jpeg",.82));};img.src=reader.result;};reader.readAsDataURL(file);});}
+const coverInput=document.getElementById("coverImageInput");
+document.getElementById("chooseCoverBtn").addEventListener("click",()=>coverInput.click());
+document.getElementById("removeCoverBtn").addEventListener("click",()=>{coverDataUrl="";coverWasRemoved=true;coverInput.value="";updateCoverPreview();updateLivePreview()});
+coverInput.addEventListener("change",async()=>{const file=coverInput.files?.[0];if(!file)return;try{coverDataUrl=await fileToCompressedDataUrl(file,1600);coverWasRemoved=false;updateCoverPreview();updateLivePreview();}catch(e){uploadStatus.textContent="Could not load the cover image."}});
+function updateCoverPreview(){const img=document.getElementById("coverPreview"),hint=document.getElementById("coverHint");img.hidden=!coverDataUrl;img.src=coverDataUrl||"";hint.hidden=!!coverDataUrl;}
+function plainTextFromEditor(){return editor.innerText.replace(/\u00a0/g," ").trim()}
+function updateLivePreview(){const title=document.getElementById("newArticleTitle").value.trim(),summary=document.getElementById("newArticleSummary").value.trim(),category=document.getElementById("newArticleCategory");document.getElementById("liveTitle").textContent=title||"Your article title";document.getElementById("liveSummary").textContent=summary||"Your short description will appear here.";document.getElementById("liveCategory").textContent=category.options[category.selectedIndex]?.text||"Category";const img=document.getElementById("liveCover"),ph=document.getElementById("liveCoverPlaceholder");img.hidden=!coverDataUrl;img.src=coverDataUrl||"";ph.hidden=!!coverDataUrl;document.getElementById("liveBody").innerHTML=window.DOMPurify?DOMPurify.sanitize(editor.innerHTML):esc(plainTextFromEditor());}
+["newArticleTitle","newArticleSummary","newArticleCategory","newArticleKeywords"].forEach(id=>document.getElementById(id).addEventListener("input",updateLivePreview));
+function updateEditorMetrics(){const words=plainTextFromEditor().split(/\s+/).filter(Boolean).length;document.getElementById("wordCount").textContent=`${words} words`;document.getElementById("readingEstimate").textContent=`About ${Math.max(1,Math.ceil(words/200))} min read`; }
+let draftTimer=null;function markDraftChanged(){updateEditorMetrics();document.getElementById("draftStatus").textContent="Unsaved changes";clearTimeout(draftTimer);draftTimer=setTimeout(()=>{try{const d={title:document.getElementById("newArticleTitle").value,summary:document.getElementById("newArticleSummary").value,keywords:document.getElementById("newArticleKeywords").value,category:document.getElementById("newArticleCategory").value,author:document.getElementById("articleAuthorLine").value,sources:document.getElementById("articleSources").value,disclosure:document.getElementById("articleDisclosure").value,html:editor.innerHTML,updatedAt:new Date().toISOString()};localStorage.setItem("article-library-working-draft",JSON.stringify(d));document.getElementById("draftStatus").textContent="Auto-saved on this device";}catch(e){document.getElementById("draftStatus").textContent="Local auto-save unavailable"}},900)}
+editor.addEventListener("input",()=>{updateLivePreview();markDraftChanged()});
+["newArticleTitle","newArticleSummary","newArticleCategory","newArticleKeywords"].forEach(id=>document.getElementById(id).addEventListener("input",markDraftChanged));
+function runEditorCommand(command,value=null){editor.focus();document.execCommand(command,false,value);updateLivePreview()}
+document.querySelectorAll("[data-cmd]").forEach(btn=>btn.addEventListener("click",()=>runEditorCommand(btn.dataset.cmd)));
+document.getElementById("formatBlock").addEventListener("change",e=>runEditorCommand("formatBlock",e.target.value));
+document.getElementById("fontFamily").addEventListener("change",e=>runEditorCommand("fontName",e.target.value));
+document.getElementById("fontSize").addEventListener("change",e=>runEditorCommand("fontSize",e.target.value));
+document.getElementById("dashedBtn").addEventListener("click",()=>{editor.focus();const selection=window.getSelection();if(!selection.rangeCount||selection.isCollapsed){uploadStatus.textContent="Select some text first, then apply the dashed style.";return;}const span=document.createElement("span");span.dataset.style="dashed";try{selection.getRangeAt(0).surroundContents(span)}catch(e){runEditorCommand("underline")}updateLivePreview()});
+document.getElementById("highlightBtn").addEventListener("click",()=>runEditorCommand("hiliteColor","#f5df9b"));
+document.getElementById("quoteBtn").addEventListener("click",()=>runEditorCommand("formatBlock","blockquote"));
+document.getElementById("linkBtn").addEventListener("click",()=>{const url=prompt("Enter the full link (https://…):");if(!url)return;try{const u=new URL(url);if(!["http:","https:"].includes(u.protocol))throw new Error();runEditorCommand("createLink",u.href)}catch(e){uploadStatus.textContent="Please enter a valid http or https link."}});
+document.getElementById("footnoteBtn").addEventListener("click",()=>{editor.focus();const n=editor.querySelectorAll("sup[data-footnote]").length+1;document.execCommand("insertHTML",false,`<sup data-footnote="${n}">[${n}]</sup>`);updateLivePreview();markDraftChanged()});
+document.getElementById("tableBtn").addEventListener("click",()=>{editor.focus();document.execCommand("insertHTML",false,'<table><tbody><tr><th>Heading</th><th>Heading</th></tr><tr><td>Text</td><td>Text</td></tr></tbody></table><p></p>');updateLivePreview();markDraftChanged()});
+document.getElementById("insertImageBtn").addEventListener("click",()=>imageInput.click());
+imageInput.addEventListener("change",async()=>{const files=Array.from(imageInput.files||[]).filter(f=>f.type.startsWith("image/"));if(!files.length)return;uploadStatus.textContent="Preparing images…";try{for(const file of files){const data=await fileToCompressedDataUrl(file);selectedImages.push(data);const thumb=document.createElement("img");thumb.className="gallery-thumb";thumb.src=data;thumb.alt="Selected article image";imagePreview.appendChild(thumb);editor.focus();document.execCommand("insertHTML",false,`<p><img src="${data}" alt="Article illustration"></p>`);}updateLivePreview();uploadStatus.textContent=`Added ${files.length} image(s) to the article.`;}catch(e){uploadStatus.textContent="Could not process the selected images."}imageInput.value=""});
+const adminPanel=document.getElementById("adminPanel");
+const uploadStudio=document.getElementById("uploadStudio");
+const adminStatus=document.getElementById("adminStatus");
+const adminLoginFields=document.getElementById("adminLoginFields");
+const adminSignedIn=document.getElementById("adminSignedIn");
+function setAdminUI(session){
+  currentSession=session;
+  const admin=isAdminSession(session);
+  uploadStudio.hidden=!admin;
+  adminLoginFields.hidden=admin;
+  adminSignedIn.hidden=!admin;
+  document.getElementById("adminHeading").textContent=admin?"Administrator":"Administrator access";
+  document.getElementById("adminSignedInLabel").textContent=admin?("Owner account: "+(session.user.email||"administrator")):"";
+  adminStatus.textContent=admin?"Administrator access confirmed. You can manage published articles.":(session?"You are signed in as a reader. Publishing tools are reserved for the library owner.":"Only the library owner can add articles.");
+}
+function rowToArticle(row){
+  let data={};
+  try{data=JSON.parse(row.body||"{}")}catch(e){data={}}
+  const title=data.title||{en:row.title||"",uk:row.title||""};
+  const paragraphs=data.paragraphs||{en:[row.description||""],uk:[row.description||""]};
+  const summary=data.summary||{en:row.description||"",uk:row.description||""};
+  const date=data.date||{en:new Date(row.created_at).toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"}),uk:new Date(row.created_at).toLocaleDateString("uk-UA",{year:"numeric",month:"long",day:"numeric"})};
+  return {id:row.id,owner_id:row.owner_id,category:row.category||"leisure",minutes:data.minutes||1,createdAt:row.created_at,rawDate:row.created_at,keywords:row.keywords||data.keywords||"",tags:data.tags||[],cover:data.cover||data.coverImage||((data.images||[])[0]||""),date,author:data.author||{en:"Article Library",uk:"Article Library"},title,summary,editorNote:data.editorNote||{en:"",uk:""},paragraphs,html:data.html||"",images:data.images||[]};
+}
+async function loadCloudArticles(){
+  const {data,error}=await supabase.from("articles").select("id,owner_id,title,category,description,keywords,body,draft,created_at").eq("draft",false).order("created_at",{ascending:false});
+  if(error) throw error;
+  ARTICLES=(data||[]).map(rowToArticle);
+  renderNav();renderGrid(false);
+}
+function getOwnedImagePaths(article){
+  if(!article || !currentSession)return [];
+  const urls=[...(article.images||[]),article.cover||""];
+  if(article.html){const box=document.createElement("div");box.innerHTML=article.html;box.querySelectorAll("img").forEach(img=>urls.push(img.getAttribute("src")||""));}
+  return [...new Set(urls)].map(url=>{
+    const marker="/article-images/",at=String(url).indexOf(marker);
+    if(at<0)return null;
+    const path=decodeURIComponent(String(url).slice(at+marker.length).split(/[?#]/)[0]);
+    return path.startsWith(currentSession.user.id+"/")?path:null;
+  }).filter(Boolean);
+}
+async function startEditArticle(articleId){
+  const article=ARTICLES.find(a=>a.id===articleId);
+  if(!article || !isAdminSession(currentSession) || article.owner_id!==currentSession.user.id)return;
+  editingArticleId=articleId;
+  document.getElementById("newArticleTitle").value=article.title.en||article.title.uk||"";
+  editor.innerHTML=article.html||((article.paragraphs.en||article.paragraphs.uk||[]).map(t=>`<p>${esc(t)}</p>`).join(""));document.getElementById("newArticleSummary").value=article.summary?.en||article.summary?.uk||"";document.getElementById("newArticleKeywords").value=article.keywords||"";coverDataUrl=article.cover||"";coverWasRemoved=false;updateCoverPreview();updateLivePreview();
+  document.getElementById("newArticleCategory").value=article.category;
+  selectedImages=[];imagePreview.innerHTML="";imageInput.value="";
+  document.getElementById("saveImageArticle").textContent=state.lang==="uk"?"Зберегти зміни":"Save changes";document.getElementById("cancelEditBtn").style.display="inline-flex";
+  uploadStatus.textContent=state.lang==="uk"?"Режим редагування: можна змінити назву, категорію та текст. Якщо фото не вибирати, старі збережуться.":"Editing mode: change the title, category and text. Existing images stay unless you choose new ones.";
+  closeReader();document.getElementById("uploadStudio").scrollIntoView({behavior:"smooth",block:"center"});
+}
+async function deleteArticle(articleId){
+  const article=ARTICLES.find(a=>a.id===articleId);
+  if(!article || !isAdminSession(currentSession) || article.owner_id!==currentSession.user.id)return;
+  const confirmed=window.confirm(state.lang==="uk"?"Видалити цю статтю з бібліотеки? Цю дію не можна скасувати.":"Delete this article from the library? This cannot be undone.");
+  if(!confirmed)return;
+  adminStatus.textContent=state.lang==="uk"?"Видалення статті…":"Deleting article…";
+  const {error}=await supabase.from("articles").delete().eq("id",articleId).eq("owner_id",currentSession.user.id);
+  if(error){adminStatus.textContent="Delete failed: "+error.message;return;}
+  const imagePaths=getOwnedImagePaths(article);if(imagePaths.length){const {error:imageError}=await supabase.storage.from("article-images").remove(imagePaths);if(imageError)adminStatus.textContent="Article deleted; image cleanup needs attention: "+imageError.message;}
+  state.activeArticleId=null;el.readerBackdrop.classList.remove("is-open");document.body.style.overflow="";
+  await loadCloudArticles();adminStatus.textContent=state.lang==="uk"?"Статтю видалено.":"Article deleted.";
+}
+
+function updateAccountUI(session){
+  const signIn=document.getElementById("googleSignInBtn"),chip=document.getElementById("accountChip"),email=document.getElementById("accountEmail");
+  signIn.hidden=!!session;chip.hidden=!session;
+  if(session){email.textContent=session.user.email||"Google account";document.getElementById("googleSignInLabel").textContent="Continue with Google";}
+  document.getElementById("memberNote").classList.toggle("member-active",!!session);
+}
+function requireMember(featureName){
+  if(currentSession)return true;
+  const msg=state.lang==="uk"?`Щоб відкрити «${featureName}», безкоштовно увійдіть через Google.`:`Sign in with Google for free to unlock ${featureName}.`;
+  alert(msg);return false;
+}
+document.getElementById("googleSignInBtn").addEventListener("click",async()=>{
+  const button=document.getElementById("googleSignInBtn");button.disabled=true;document.getElementById("googleSignInLabel").textContent="Connecting…";
+  const {error}=await supabase.auth.signInWithOAuth({provider:"google",options:{redirectTo:window.location.origin+window.location.pathname}});
+  if(error){alert("Google sign-in is not ready yet: "+error.message);button.disabled=false;document.getElementById("googleSignInLabel").textContent="Continue with Google";}
+});
+document.getElementById("accountSignOutBtn").addEventListener("click",async()=>{
+  const {error}=await supabase.auth.signOut();if(error){alert("Sign-out failed: "+error.message);return;}setAdminUI(null);updateAccountUI(null);
+});
+supabase.auth.onAuthStateChange((_event,session)=>{setAdminUI(session);updateAccountUI(session);});
+
+document.getElementById("adminLoginBtn").addEventListener("click",async()=>{
+  const email=document.getElementById("adminEmail").value.trim();
+  const password=document.getElementById("adminPassword").value;
+  if(!email||!password){adminStatus.textContent="Enter your administrator email and password.";return;}
+  adminStatus.textContent="Signing in…";
+  const {data,error}=await supabase.auth.signInWithPassword({email,password});
+  if(error){adminStatus.textContent="Sign-in failed: "+error.message;return;}
+  setAdminUI(data.session);updateAccountUI(data.session);
+});
+document.getElementById("adminLogoutBtn").addEventListener("click",async()=>{
+  const {error}=await supabase.auth.signOut();
+  if(error){adminStatus.textContent="Sign-out failed: "+error.message;return;}
+  setAdminUI(null);updateAccountUI(null);
+});
+
+
+document.getElementById("saveImageArticle").addEventListener("click",async()=>{
+  if(!isAdminSession(currentSession)){uploadStatus.textContent="Administrator access is required to publish articles.";return;}
+  const title=document.getElementById("newArticleTitle").value.trim(),summaryInput=document.getElementById("newArticleSummary").value.trim(),category=document.getElementById("newArticleCategory").value,keywords=document.getElementById("newArticleKeywords").value.trim();
+  const rawHtml=editor.innerHTML.trim(),plain=plainTextFromEditor();
+  if(!title||!plain){uploadStatus.textContent="Add an article title and write some text first.";return;}
+  const articleId=editingArticleId||crypto.randomUUID(),existingArticle=editingArticleId?ARTICLES.find(a=>a.id===editingArticleId):null;
+  const oldImagePaths=existingArticle?getOwnedImagePaths(existingArticle):[];
+  let imageUrls=existingArticle?[...(existingArticle.images||[])]:[];
+  let coverUrl=existingArticle?.cover||"";
+  uploadStatus.textContent="Uploading images and saving…";
+  try{
+    if(selectedImages.length)imageUrls.length=0;
+    for(let i=0;i<selectedImages.length;i++){
+      const response=await fetch(selectedImages[i]),blob=await response.blob(),path=`${currentSession.user.id}/${articleId}/${crypto.randomUUID()}.jpg`;
+      const {error}=await supabase.storage.from("article-images").upload(path,blob,{contentType:"image/jpeg",upsert:false});if(error)throw error;
+      imageUrls.push(supabase.storage.from("article-images").getPublicUrl(path).data.publicUrl);
+    }
+    if(coverDataUrl){
+      if(coverDataUrl.startsWith("data:")){
+        const blob=await (await fetch(coverDataUrl)).blob(),path=`${currentSession.user.id}/${articleId}/cover-${crypto.randomUUID()}.jpg`;
+        const {error}=await supabase.storage.from("article-images").upload(path,blob,{contentType:"image/jpeg",upsert:false});if(error)throw error;
+        coverUrl=supabase.storage.from("article-images").getPublicUrl(path).data.publicUrl;
+      }else coverUrl=coverDataUrl;
+    }else if(!editingArticleId||coverWasRemoved)coverUrl="";
+    let html=rawHtml;
+    const temporary=document.createElement("div");temporary.innerHTML=html;
+    for(const img of temporary.querySelectorAll("img")){
+      const src=img.getAttribute("src")||"";
+      if(src.startsWith("data:")){
+        const blob=await (await fetch(src)).blob(),path=`${currentSession.user.id}/${articleId}/inline-${crypto.randomUUID()}.jpg`;
+        const {error}=await supabase.storage.from("article-images").upload(path,blob,{contentType:blob.type||"image/jpeg",upsert:false});if(error)throw error;
+        img.src=supabase.storage.from("article-images").getPublicUrl(path).data.publicUrl;
+      }
+    }
+    html=window.DOMPurify?DOMPurify.sanitize(temporary.innerHTML,{ADD_ATTR:["data-style"]}):temporary.innerHTML;
+    const paragraphs=plain.split(/\n+/).map(x=>x.trim()).filter(Boolean),today=new Date();
+    const enDate=today.toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"}),ukDate=today.toLocaleDateString("uk-UA",{year:"numeric",month:"long",day:"numeric"});
+    const description=summaryInput||plain.slice(0,220);
+    const byline=document.getElementById("articleAuthorLine").value.trim()||"Article Library";const disclosure=document.getElementById("articleDisclosure").value.trim()||"Published by the library editor.";const references=document.getElementById("articleSources").value.split(/\n+/).map(x=>x.trim()).filter(Boolean);const articleData={minutes:Math.max(1,Math.ceil(plain.split(/\s+/).length/200)),date:{en:enDate,uk:ukDate},author:{en:byline,uk:byline},title:{en:title,uk:title},summary:{en:description,uk:description},editorNote:{en:disclosure,uk:disclosure},references,paragraphs:{en:paragraphs,uk:paragraphs},html,cover:coverUrl,images:imageUrls};
+    const rowPayload={title,category,description,keywords,body:JSON.stringify(articleData),draft:false};
+    const result=editingArticleId?await supabase.from("articles").update(rowPayload).eq("id",articleId).eq("owner_id",currentSession.user.id):await supabase.from("articles").insert({...rowPayload,id:articleId,owner_id:currentSession.user.id,keywords:""});
+    if(result.error)throw result.error;
+    if(editingArticleId&&selectedImages.length&&oldImagePaths.length){const {error:cleanupError}=await supabase.storage.from("article-images").remove(oldImagePaths);if(cleanupError)uploadStatus.textContent="Article updated; old image cleanup needs attention: "+cleanupError.message;}
+    await loadCloudArticles();
+    document.getElementById("newArticleTitle").value="";document.getElementById("newArticleSummary").value="";document.getElementById("newArticleKeywords").value="";document.getElementById("articleAuthorLine").value="";document.getElementById("articleSources").value="";document.getElementById("articleDisclosure").value="";editor.innerHTML="";coverDataUrl="";coverWasRemoved=false;coverInput.value="";imageInput.value="";imagePreview.innerHTML="";selectedImages=[];editingArticleId=null;
+    document.getElementById("saveImageArticle").textContent="Publish article";document.getElementById("cancelEditBtn").style.display="none";updateCoverPreview();updateLivePreview();
+    uploadStatus.textContent="Your article has been published to the cloud library.";
+  }catch(error){uploadStatus.textContent="Could not save article: "+(error.message||"Unknown error");}
+});
+document.getElementById("saveLocalDraftBtn").addEventListener("click",()=>{try{const d={title:document.getElementById("newArticleTitle").value,summary:document.getElementById("newArticleSummary").value,keywords:document.getElementById("newArticleKeywords").value,category:document.getElementById("newArticleCategory").value,author:document.getElementById("articleAuthorLine").value,sources:document.getElementById("articleSources").value,disclosure:document.getElementById("articleDisclosure").value,html:editor.innerHTML,updatedAt:new Date().toISOString()};localStorage.setItem("article-library-working-draft",JSON.stringify(d));document.getElementById("draftStatus").textContent="Draft saved on this device";uploadStatus.textContent="Draft saved in this browser on this device. It is not published to the public library."}catch(e){uploadStatus.textContent="Could not save a local draft. Check available device storage."}});
+document.getElementById("exportArticleBtn").addEventListener("click",()=>{const title=document.getElementById("newArticleTitle").value.trim()||"article";const safe=title.replace(/[^a-z0-9-]+/gi,"-").replace(/^-|-$/g,"").toLowerCase()||"article";const content=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>body{max-width:760px;margin:50px auto;padding:0 20px;font:18px/1.8 Georgia,serif;color:#242424}img{max-width:100%;height:auto}h1,h2,h3{line-height:1.2}blockquote{border-left:3px solid #a75c40;padding-left:18px;color:#665}</style><h1>${esc(title)}</h1>${editor.innerHTML}</html>`;const blob=new Blob([content],{type:"text/html;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=safe+".html";a.click();URL.revokeObjectURL(url)});
+// Offer to restore a previous local working draft when the editor opens.
+try{const d=JSON.parse(localStorage.getItem("article-library-working-draft")||"null");if(d&&d.updatedAt){const restore=document.createElement("button");restore.type="button";restore.className="tool-btn";restore.textContent="Restore previous draft";restore.addEventListener("click",()=>{document.getElementById("newArticleTitle").value=d.title||"";document.getElementById("newArticleSummary").value=d.summary||"";document.getElementById("newArticleKeywords").value=d.keywords||"";document.getElementById("newArticleCategory").value=d.category||"leisure";editor.innerHTML=d.html||"";updateLivePreview();updateEditorMetrics();document.getElementById("draftStatus").textContent="Previous draft restored";restore.remove()});document.querySelector(".studio-actions").prepend(restore)}}catch(e){}
+document.getElementById("cancelEditBtn").addEventListener("click",()=>{editingArticleId=null;document.getElementById("newArticleTitle").value="";document.getElementById("newArticleSummary").value="";document.getElementById("newArticleKeywords").value="";document.getElementById("articleAuthorLine").value="";document.getElementById("articleSources").value="";document.getElementById("articleDisclosure").value="";editor.innerHTML="";coverDataUrl="";coverWasRemoved=false;selectedImages=[];imagePreview.innerHTML="";document.getElementById("saveImageArticle").textContent="Publish article";document.getElementById("cancelEditBtn").style.display="none";updateCoverPreview();updateLivePreview();uploadStatus.textContent="Editing cancelled."});
+
+
+
+// Brighter, larger white shooting stars crossing the distant background from varied directions.
+(function initComets(){
+ const canvas=document.getElementById("cometCanvas"),ctx=canvas&&canvas.getContext("2d",{alpha:true,desynchronized:true});
+ if(!ctx||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ let w=0,h=0,raf=0,stars=[],lastFrame=0,active=true;
+ const dpr=Math.min(window.devicePixelRatio||1,1.5),mobile=window.matchMedia("(max-width: 640px)").matches;
+ const targetFrame=1000/30;
+ function makeStar(initial=false){
+  const edge=Math.floor(Math.random()*4);let x,y,vx,vy;
+  if(edge===0){x=Math.random()*w;y=initial?Math.random()*h:-80;vx=2.1+Math.random()*3.4;vy=2.2+Math.random()*3.8;}
+  else if(edge===1){x=initial?Math.random()*w:w+80;y=Math.random()*h;vx=-(2.2+Math.random()*3.6);vy=1.8+Math.random()*3.5;}
+  else if(edge===2){x=Math.random()*w;y=initial?Math.random()*h:h+80;vx=1.8+Math.random()*3.2;vy=-(2+Math.random()*3.5);}
+  else{x=initial?Math.random()*w:-80;y=Math.random()*h;vx=2.4+Math.random()*3.8;vy=1+Math.random()*2.8;}
+  const speed=Math.hypot(vx,vy);return{x,y,vx,vy,len:mobile?55+Math.random()*70:75+Math.random()*100,life:0,max:130+Math.random()*90,alpha:.45+Math.random()*.35,radius:1.2+Math.random()*1.1,speed};
+ }
+ function resize(){w=window.innerWidth;h=window.innerHeight;canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(h*dpr);canvas.style.width=w+"px";canvas.style.height=h+"px";ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:mobile?3:5},()=>makeStar(true));}
+ function frame(now){if(!active)return;if(now-lastFrame<targetFrame){raf=requestAnimationFrame(frame);return;}lastFrame=now;ctx.clearRect(0,0,w,h);
+  for(let i=0;i<stars.length;i++){const s=stars[i];s.x+=s.vx;s.y+=s.vy;s.life++;const fade=Math.min(1,s.life/12,(s.max-s.life)/20),a=Math.max(0,fade)*s.alpha;const tx=s.x-s.vx/s.speed*s.len,ty=s.y-s.vy/s.speed*s.len;const grad=ctx.createLinearGradient(tx,ty,s.x,s.y);grad.addColorStop(0,"rgba(255,255,255,0)");grad.addColorStop(.7,`rgba(255,255,255,${a*.4})`);grad.addColorStop(1,`rgba(255,255,255,${a})`);ctx.strokeStyle=grad;ctx.lineWidth=1.4+s.radius*.35;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(tx,ty);ctx.lineTo(s.x,s.y);ctx.stroke();ctx.fillStyle=`rgba(255,255,255,${a})`;ctx.beginPath();ctx.arc(s.x,s.y,s.radius,0,Math.PI*2);ctx.fill();if(s.life>s.max||s.x>w+150||s.x<-150||s.y>h+150||s.y<-150)stars[i]=makeStar();}
+  raf=requestAnimationFrame(frame);
+ }
+ function pause(){active=false;cancelAnimationFrame(raf);ctx.clearRect(0,0,w,h)}
+ function resume(){if(active)return;active=true;lastFrame=0;raf=requestAnimationFrame(frame)}
+ resize();raf=requestAnimationFrame(frame);window.addEventListener("resize",resize,{passive:true});document.addEventListener("visibilitychange",()=>document.hidden?pause():resume());
+})();
+
+
+// ARTICLE LIBRARY 4.5 — local learning tools, progress and collections.
+const AL45={history:[],progress:{},collections:[],activeCollection:"Reading list"};
+try{const saved=JSON.parse(localStorage.getItem("al45-learning-data")||"{}");Object.assign(AL45,saved)}catch(e){}
+function saveAL45(){try{localStorage.setItem("al45-learning-data",JSON.stringify(AL45))}catch(e){}}
+function safeArticleTitle(a){return a?.title?.[state.lang]||a?.title?.en||a?.title?.uk||"Untitled article"}
+let al45LabCleanup=null;
+function closeLab(){if(al45LabCleanup){try{al45LabCleanup()}catch(e){}al45LabCleanup=null}document.getElementById("labBackdrop").classList.remove("open");document.body.style.overflow=""}
+function openLab(kind){if(kind==="progress"&&!requireMember("My Learning"))return;if(al45LabCleanup){try{al45LabCleanup()}catch(e){}al45LabCleanup=null}const back=document.getElementById("labBackdrop"),content=document.getElementById("labContent"),title=document.getElementById("labTitle"),sub=document.getElementById("labSubtitle");back.classList.add("open");document.body.style.overflow="hidden";content.innerHTML="";
+const article=ARTICLES.find(a=>a.id===state.activeArticleId)||null;const articleText=article?(article.html?new DOMParser().parseFromString(article.html,"text/html").body.textContent:(article.paragraphs?.en||article.paragraphs?.uk||[]).join(" ")):"";
+if(kind==="assistant"){
+ title.textContent="AI Study Assistant";sub.textContent="Turn an article into a focused learning session. This version prepares a prompt for an AI chat; it does not send your article to an AI service automatically.";
+ content.innerHTML=`<div class="lab-card"><h3>What would you like to do?</h3><select class="lab-select" id="aiTask"><option value="explain">Explain difficult ideas in simple language</option><option value="quiz">Create a knowledge quiz with answers hidden</option><option value="terms">Explain key scientific terms in English and Ukrainian</option><option value="deeper">Suggest deeper scientific questions and related topics</option><option value="summary">Create a structured summary</option></select><p class="lab-note">${article?"Current article: "+esc(safeArticleTitle(article)):"Open an article first to include its text automatically."}</p><textarea class="lab-textarea" id="aiExtra" placeholder="Optional: tell the assistant what you want to focus on…"></textarea><button class="lab-action" id="makeAiPrompt">Create AI prompt</button><button class="lab-action secondary" id="copyAiPrompt">Copy prompt</button><div class="lab-card"><h3>Prepared prompt</h3><div class="lab-output" id="aiPromptOutput">Choose a task and create your prompt.</div></div></div>`;
+ const make=()=>{const task=document.getElementById("aiTask").value;const extra=document.getElementById("aiExtra").value;const names={explain:"Explain the central ideas step by step, define technical terms, and use a simple analogy without losing scientific accuracy.",quiz:"Create 8 questions of increasing difficulty. Show questions first and put the answer key in a separate section at the end.",terms:"Identify important scientific terms. Give an accurate, beginner-friendly English explanation and a Ukrainian translation for each.",deeper:"Suggest 5 deeper research questions, explain why they matter, and recommend reliable scientific sources to explore.",summary:"Write a structured summary with the main claim, evidence, key concepts, limitations, and 5 takeaways."};const prompt=`Act as a careful science tutor. ${names[task]} Adapt explanations to an early-intermediate English learner; explain difficult vocabulary in Ukrainian when useful. Do not invent facts or citations.\n\n${article?`Article title: ${safeArticleTitle(article)}\nArticle text:\n${articleText.slice(0,12000)}`:"No article is currently open. Ask me to provide the material."}\n\nAdditional request: ${extra||"None"}`;document.getElementById("aiPromptOutput").textContent=prompt;return prompt};
+ document.getElementById("makeAiPrompt").onclick=make;document.getElementById("copyAiPrompt").onclick=async()=>{const prompt=document.getElementById("aiPromptOutput").textContent;if(prompt.startsWith("Choose a task"))make();try{await navigator.clipboard.writeText(document.getElementById("aiPromptOutput").textContent);document.getElementById("copyAiPrompt").textContent="Copied ✓"}catch(e){document.getElementById("aiPromptOutput").textContent+="\n\nSelect and copy this text manually."}};
+}else if(kind==="explorer"){
+ title.textContent="Science Explorer";sub.textContent="A compact concept atlas. Search a term to find a short, introductory explanation.";
+ const terms=[['Exoplanet','A planet that orbits a star outside our Solar System. Scientists study its orbit, size, atmosphere and temperature.','Astrophysics'],['Event horizon','The boundary around a black hole beyond which events cannot send signals to distant observers.','Astrophysics'],['Gravitational waves','Ripples in spacetime produced by accelerating massive objects, such as merging black holes.','Physics'],['Neural synapse','A junction where one neuron communicates with another cell, often using chemical neurotransmitters.','Neurobiology'],['Neuroplasticity','The nervous system’s ability to change its connections and activity with experience and learning.','Neurobiology'],['REM sleep','A sleep stage associated with rapid eye movements, vivid dreaming and distinctive brain activity.','Neurobiology'],['Quantum superposition','A quantum state can combine multiple possible outcomes until a measurement is made.','Quantum physics'],['Dark matter','Matter inferred from its gravitational effects, which does not emit or absorb light in the usual way.','Cosmology'],['Photosynthesis','The process by which plants, algae and some bacteria convert light energy into chemical energy.','Biology'],['Bayesian inference','A method of updating the probability of a hypothesis when new evidence becomes available.','Statistics']];
+ content.innerHTML=`<input class="lab-input" id="scienceSearch" placeholder="Search: black hole, neuron, quantum…"><div class="lab-grid" id="scienceTerms" style="margin-top:13px"></div><p class="lab-note">Introductory definitions; use specialist sources for research-level work.</p>`;
+ const draw=()=>{const q=document.getElementById("scienceSearch").value.toLowerCase();document.getElementById("scienceTerms").innerHTML=terms.filter(t=>t.join(" ").toLowerCase().includes(q)).map(t=>`<div class="lab-term"><strong>${t[0]}</strong><p>${t[1]}</p><small>${t[2]}</small></div>`).join("")||'<p>No matching concept yet.</p>'};document.getElementById("scienceSearch").addEventListener("input",draw);draw();
+}else if(kind==="universe"){
+ title.textContent="3D Universe";sub.textContent="An interactive orbital illustration. It is a conceptual model, not to scale.";
+ content.innerHTML=`<div class="universe-stage"><canvas id="orbitCanvas" aria-label="Animated illustration of planets orbiting a star"></canvas></div><div class="lab-card"><h3>Explore the model</h3><p class="lab-output">The central star is surrounded by four illustrative orbits. Real planetary distances, sizes and orbital periods vary enormously; this model is not a scale representation.</p><label><input type="checkbox" id="orbitMotion" checked> Animate orbital motion</label></div>`;
+ const c=document.getElementById("orbitCanvas"),ctx=c.getContext("2d");let raf=0,angle=0,run=true;al45LabCleanup=()=>{run=false;cancelAnimationFrame(raf)};const resize=()=>{const d=Math.min(devicePixelRatio||1,1.5);c.width=c.clientWidth*d;c.height=c.clientHeight*d;ctx.setTransform(d,0,0,d,0,0)};resize();const draw=()=>{const w=c.clientWidth,h=c.clientHeight,cx=w/2,cy=h/2;ctx.clearRect(0,0,w,h);ctx.fillStyle="#fff";for(let i=0;i<75;i++){const x=(i*97%997)/997*w,y=(i*193%991)/991*h;ctx.globalAlpha=.2+(i%5)*.12;ctx.fillRect(x,y,1.2,1.2)}ctx.globalAlpha=1;const radii=[42,72,105,142],colors=["#d8a15f","#a8c8df","#d7a17f","#c18bc4"];radii.forEach((r,i)=>{ctx.beginPath();ctx.ellipse(cx,cy,r,r*.48,0,0,Math.PI*2);ctx.strokeStyle="rgba(255,255,255,.22)";ctx.stroke();const a=angle*(i%2?-1:1)/(i+1)+i*1.2;const x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r*.48;ctx.beginPath();ctx.arc(x,y,4+i*.8,0,Math.PI*2);ctx.fillStyle=colors[i];ctx.shadowBlur=12;ctx.shadowColor=colors[i];ctx.fill();ctx.shadowBlur=0});ctx.beginPath();ctx.arc(cx,cy,17,0,Math.PI*2);const g=ctx.createRadialGradient(cx-5,cy-5,2,cx,cy,18);g.addColorStop(0,"#fff4c9");g.addColorStop(1,"#d88a42");ctx.fillStyle=g;ctx.fill();if(run)angle+=.009;raf=requestAnimationFrame(draw)};draw();document.getElementById("orbitMotion").onchange=e=>run=e.target.checked;
+}else if(kind==="neuro"){
+ title.textContent="Neuro Lab";sub.textContent="Explore the main parts of a neuron and the direction of signal transmission.";
+ content.innerHTML=`<div class="lab-card"><svg viewBox="0 0 760 300" width="100%" role="img" aria-label="Neuron diagram showing dendrites, cell body, axon and terminal branches"><g fill="none" stroke="#9b6547" stroke-width="5" stroke-linecap="round"><path d="M190 145 L115 90 L65 55 M115 90 L55 105 M190 145 L105 190 L55 235 M105 190 L65 170 M190 145 L140 65 L130 25 M190 145 L250 70 L275 35 M190 145 L255 190 L285 250"/><path d="M245 145 C330 145 390 145 480 145" stroke="#b47b57" stroke-width="9"/><path d="M480 145 L545 100 L610 70 M545 100 L570 45 M480 145 L550 190 L620 225 M550 190 L575 255 M610 70 L675 45 M620 225 L690 255" stroke-width="4"/></g><circle cx="205" cy="145" r="43" fill="#e8c5a7" stroke="#a75c40" stroke-width="4"/><circle cx="205" cy="145" r="15" fill="#9a6549"/><g fill="#5c4437" font-size="15" font-family="Arial"><text x="45" y="280">Dendrites</text><text x="155" y="215">Cell body</text><text x="350" y="125">Axon</text><text x="570" y="285">Axon terminals</text></g><path d="M270 145 H450" stroke="#c68d5f" stroke-width="2" stroke-dasharray="7 7"/><path d="M444 137 L455 145 L444 153" fill="none" stroke="#c68d5f" stroke-width="2"/></svg><h3>Signal pathway</h3><p class="lab-output">Dendrites receive many incoming signals → the cell body integrates them → an electrical impulse may travel along the axon → terminals communicate with another cell across a synapse.</p></div><div class="lab-grid"><div class="lab-term"><strong>Dendrites</strong><p>Branch-like structures that receive input from other cells.</p></div><div class="lab-term"><strong>Soma</strong><p>The cell body, containing the nucleus and much of the cell’s machinery.</p></div><div class="lab-term"><strong>Axon</strong><p>A long projection that carries electrical signals away from the cell body.</p></div><div class="lab-term"><strong>Synaptic terminals</strong><p>Endings that release chemical messengers or communicate by other mechanisms.</p></div></div>`;
+}else if(kind==="formula"){
+ title.textContent="Formula Lab";sub.textContent="Try a simple calculator for common science and mathematics formulas.";
+ content.innerHTML=`<div class="lab-card"><h3>Speed = distance ÷ time</h3><div class="lab-grid"><label>Distance (m)<input class="lab-input" id="distanceInput" type="number" min="0" step="any" value="120"></label><label>Time (s)<input class="lab-input" id="timeInput" type="number" min="0.000001" step="any" value="10"></label></div><button class="lab-action" id="speedCalc">Calculate speed</button><p class="lab-output" id="speedResult">Result will appear here.</p></div><div class="lab-card"><h3>Newton’s second law</h3><p class="lab-output">F = m × a</p><div class="lab-grid"><label>Mass (kg)<input class="lab-input" id="massInput" type="number" min="0" step="any" value="2"></label><label>Acceleration (m/s²)<input class="lab-input" id="accelInput" type="number" step="any" value="3"></label></div><button class="lab-action" id="forceCalc">Calculate force</button><p class="lab-output" id="forceResult">Result will appear here.</p></div><p class="lab-note">These are introductory models. Check units and assumptions before applying a formula to a real problem.</p>`;
+ document.getElementById("speedCalc").onclick=()=>{const d=Number(document.getElementById("distanceInput").value),t=Number(document.getElementById("timeInput").value);document.getElementById("speedResult").textContent=Number.isFinite(d)&&Number.isFinite(t)&&t>0?`v = ${d} ÷ ${t} = ${(d/t).toLocaleString(undefined,{maximumFractionDigits:4})} m/s`:"Enter a non-negative distance and a time greater than zero."};document.getElementById("forceCalc").onclick=()=>{const m=Number(document.getElementById("massInput").value),a=Number(document.getElementById("accelInput").value);document.getElementById("forceResult").textContent=Number.isFinite(m)&&m>=0&&Number.isFinite(a)?`F = ${m} × ${a} = ${(m*a).toLocaleString(undefined,{maximumFractionDigits:4})} N`:"Enter valid numerical values."};
+}else if(kind==="progress"){
+ title.textContent="My Learning";sub.textContent="Your reading history, saved progress and personal collections are stored in this browser on this device.";
+ const read=AL45.history.map(id=>ARTICLES.find(a=>String(a.id)===String(id))).filter(Boolean);const fav=[...FAVORITES].map(id=>ARTICLES.find(a=>String(a.id)===String(id))).filter(Boolean);
+ content.innerHTML=`<div class="lab-grid"><div class="lab-card"><h3>Reading history</h3><strong>${read.length}</strong><p class="lab-note">Articles opened</p></div><div class="lab-card"><h3>Favorites</h3><strong>${fav.length}</strong><p class="lab-note">Saved articles</p></div></div><div class="lab-card"><h3>Continue reading</h3>${read.length?read.slice(0,8).map(a=>{const v=AL45.progress[a.id]||0;return `<div class="progress-row"><div style="flex:1"><strong>${esc(safeArticleTitle(a))}</strong><div class="progress-track"><span style="width:${Math.round(v*100)}%"></span></div></div><span>${Math.round(v*100)}%</span></div>`}).join(""):'<p class="lab-note">Your reading history will appear here after you open an article.</p>'}</div><div class="lab-card"><h3>My collections</h3><input class="lab-input" id="collectionName" placeholder="New collection name"><button class="lab-action" id="createCollection">Create collection</button><div id="collectionList" class="lab-output" style="margin-top:12px"></div><p class="lab-note">Create a collection, then use the button below an open article to save it.</p></div>`;
+ const drawCols=()=>{document.getElementById("collectionList").innerHTML=AL45.collections.length?AL45.collections.map(c=>`<div class="progress-row"><span>${esc(c.name)} · ${(c.ids||[]).length} articles</span><button class="lab-action secondary" data-view-collection="${esc(c.name)}">View</button></div>`).join(""):'No collections yet.'};drawCols();document.getElementById("createCollection").onclick=()=>{const name=document.getElementById("collectionName").value.trim();if(!name)return;if(!AL45.collections.some(c=>c.name.toLowerCase()===name.toLowerCase()))AL45.collections.push({name,ids:[]});saveAL45();drawCols()};document.getElementById("collectionList").onclick=e=>{const b=e.target.closest("[data-view-collection]");if(!b)return;const c=AL45.collections.find(x=>x.name===b.dataset.viewCollection);document.getElementById("collectionList").innerHTML=`<strong>${esc(c.name)}</strong>`+(c.ids||[]).map(id=>{const a=ARTICLES.find(x=>String(x.id)===String(id));return a?`<div class="progress-row">${esc(safeArticleTitle(a))}</div>`:""}).join("")};
+}
+}
+document.querySelectorAll("[data-open-lab]").forEach(b=>b.addEventListener("click",()=>openLab(b.dataset.openLab)));
+document.getElementById("labClose").addEventListener("click",closeLab);
+document.getElementById("labBackdrop").addEventListener("click",e=>{if(e.target.id==="labBackdrop")closeLab()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("labBackdrop").classList.contains("open"))closeLab()});
+// Track opened articles and scroll progress locally.
+const oldOpenReader=openReader;
+openReader=function(articleId,triggerEl){oldOpenReader(articleId,triggerEl);const id=String(articleId);AL45.history=[id,...AL45.history.filter(x=>String(x)!==id)].slice(0,40);AL45.progress[id]=AL45.progress[id]||0;saveAL45();
+ let bar=document.getElementById("al45ReaderProgress");if(!bar){bar=document.createElement("div");bar.id="al45ReaderProgress";bar.className="reader-progress";bar.innerHTML="<span></span>";el.readerBody.parentNode.insertBefore(bar,el.readerBody)}else bar.querySelector("span").style.width="0%";
+};
+const oldReaderScroll=el.readerPanel.onscroll;
+el.readerPanel.addEventListener("scroll",()=>{if(!state.activeArticleId)return;const max=el.readerPanel.scrollHeight-el.readerPanel.clientHeight;const progress=max>0?Math.min(1,Math.max(0,el.readerPanel.scrollTop/max)):0;AL45.progress[String(state.activeArticleId)]=progress;saveAL45();const bar=document.querySelector("#al45ReaderProgress span");if(bar)bar.style.width=(progress*100)+"%";},{passive:true});
+// Add an article-to-collection shortcut inside the reader controls.
+const collectionButton=document.createElement("button");collectionButton.type="button";collectionButton.className="reader-tool-btn";collectionButton.textContent="＋ Collection";collectionButton.id="al45AddCollection";document.getElementById("readerToolsFixed").appendChild(collectionButton);
+collectionButton.addEventListener("click",()=>{if(!requireMember("personal collections"))return;if(!state.activeArticleId)return;let names=AL45.collections.map(c=>c.name);if(!names.length){const name=prompt("Name your first collection:","Reading list");if(!name)return;AL45.collections.push({name,ids:[]});names=[name]}const choice=prompt("Type a collection name:\n"+names.join("\n"),names[0]);if(!choice)return;let c=AL45.collections.find(x=>x.name.toLowerCase()===choice.trim().toLowerCase());if(!c){c={name:choice.trim(),ids:[]};AL45.collections.push(c)}if(!c.ids.some(id=>String(id)===String(state.activeArticleId)))c.ids.push(state.activeArticleId);saveAL45();collectionButton.textContent="✓ Saved";setTimeout(()=>collectionButton.textContent="＋ Collection",1500)});
+
+syncChrome();
+try{
+  const {data:{session}}=await supabase.auth.getSession();
+  setAdminUI(session);
+  updateAccountUI(session);
+  await loadCloudArticles();
+}catch(error){
+  updateAccountUI(currentSession);
+  adminStatus.textContent="Cloud connection error: "+(error.message||"Check your Supabase settings.");
+  renderNav();renderGrid(false);
+}
+
+})();
+</script>
+
+<script>
+/* Article Library 10.0 — interactive science destinations and research command */
+(function(){
+  const $ = (id)=>document.getElementById(id);
+  const modal=$("al10Modal"), modalTitle=$("al10ModalTitle"), modalBody=$("al10ModalBody");
+  const search=$("al10Search"), hint=$("al10SearchHint"), librarySearch=$("librarySearch");
+  const insights=[
+    "The universe is not only stranger than we imagine; it is full of connections we have not yet learned to see.",
+    "A scientific model is not a miniature copy of reality. It is a tool for asking precise questions.",
+    "Memory is not a recording. It is an active process shaped by attention, context and reconstruction.",
+    "Every observation has a scale. Changing the scale can reveal a completely different pattern."
+  ];
+  let insightIndex=0;
+  const insight=$("al10Insight");
+  if(insight) setInterval(()=>{insightIndex=(insightIndex+1)%insights.length;insight.textContent=insights[insightIndex]},9000);
+
+  function searchTopic(topic){
+    if(!topic)return;
+    if(librarySearch){librarySearch.value=topic;librarySearch.dispatchEvent(new Event("input",{bubbles:true}));}
+    const section=document.querySelector("main");
+    if(section)section.scrollIntoView({behavior:"smooth",block:"start"});
+    if(hint)hint.textContent='Library search updated for “'+topic+'”. Try a related topic or open a science destination.';
+  }
+  function runSearch(){const q=(search?.value||"").trim();if(!q){if(hint)hint.textContent="Enter a scientific concept to search the library.";return;}searchTopic(q);}
+  $("al10SearchBtn")?.addEventListener("click",runSearch);
+  search?.addEventListener("keydown",e=>{if(e.key==="Enter")runSearch()});
+  document.querySelectorAll(".al10-topic").forEach(b=>b.addEventListener("click",()=>{search.value=b.dataset.topic;runSearch()}));
+  document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();search?.focus();search?.scrollIntoView({behavior:"smooth",block:"center"});}if(e.key==="Escape")closeModal()});
+
+  const pages={
+    cosmos:{title:"COSMOS · Interactive astronomy",html:`<p class="al10-modal-copy">A small visual model for thinking about orbital systems. The orbit shown is illustrative, not to scale, and does not represent a specific planetary system.</p><div class="al10-orbit" role="img" aria-label="Illustrative star and orbit animation"><span class="al10-sun"></span><span class="al10-planet"></span></div><div class="al10-modal-grid"><div class="al10-concept"><b>Orbit</b><p>The path followed by an object under the influence of gravity.</p></div><div class="al10-concept"><b>Exoplanet</b><p>A planet that orbits a star beyond our Solar System.</p></div><div class="al10-concept"><b>Light-year</b><p>A unit of distance: how far light travels in one year.</p></div><div class="al10-concept"><b>Spectroscopy</b><p>Analysing light to learn about temperature, composition and motion.</p></div></div>`},
+    neuro:{title:"NEUROVERSE · Brain and behaviour",html:`<p class="al10-modal-copy">Explore how information moves through a simplified neuron. Real neural circuits are much more complex and involve many cell types.</p><div class="al10-modal-grid"><div class="al10-concept"><b>Dendrites</b><p>Receive signals from other neurons and cells.</p></div><div class="al10-concept"><b>Cell body</b><p>Integrates incoming activity and maintains the cell.</p></div><div class="al10-concept"><b>Axon</b><p>Conducts electrical signals away from the cell body.</p></div><div class="al10-concept"><b>Synapse</b><p>A specialised junction where cells communicate.</p></div><div class="al10-concept"><b>Neuroplasticity</b><p>The nervous system’s ability to change with experience and learning.</p></div><div class="al10-concept"><b>Sleep</b><p>Supports several processes involved in memory and brain function.</p></div></div>`},
+    quantum:{title:"QUANTUM FRONTIER · The small-scale world",html:`<p class="al10-modal-copy">Quantum physics describes matter and energy at very small scales. These are conceptual starting points, not a substitute for the mathematics.</p><div class="al10-modal-grid"><div class="al10-concept"><b>Superposition</b><p>A quantum system can be described as a combination of possible states.</p></div><div class="al10-concept"><b>Probability</b><p>The theory predicts probabilities for measurement outcomes.</p></div><div class="al10-concept"><b>Wavefunction</b><p>A mathematical description used to calculate those probabilities.</p></div><div class="al10-concept"><b>Entanglement</b><p>Correlations between quantum systems that cannot be explained classically.</p></div></div>`},
+    method:{title:"RESEARCH DESK · From curiosity to a question",html:`<p class="al10-modal-copy">A useful research question is focused, testable with evidence and clear about its key terms. Use this structure to plan your next article.</p><div class="al10-concept"><b>1 · Observation</b><p>What pattern, result or phenomenon caught your attention?</p></div><div class="al10-concept"><b>2 · Research question</b><p>What exactly do you want to understand, compare or explain?</p></div><div class="al10-concept"><b>3 · Evidence</b><p>Which primary studies, reviews or trusted scientific institutions can support the answer?</p></div><div class="al10-concept"><b>4 · Limits</b><p>What remains uncertain? What could the available evidence not establish?</p></div><button class="al10-action" id="al10ResearchTemplate" type="button" style="padding:11px 15px;margin-top:14px">Use question template</button><p class="al10-modal-copy" id="al10TemplateStatus"></p>`},
+    orion:{title:"ORION AI · Research command centre",html:`<p class="al10-modal-copy">Build a structured request for an AI research assistant. This creates a prompt you can copy; it does not call an AI service yet. A real AI connection needs a secure server-side API.</p><div class="al12-form"><label>What do you want to do?<select id="al12AiTask"><option value="explain">Explain a scientific concept</option><option value="review">Analyse an article critically</option><option value="quiz">Create a knowledge test</option><option value="research">Develop research questions</option><option value="vocabulary">Build an English–Ukrainian vocabulary list</option></select></label><label>Topic or article text<textarea id="al12AiTopic" placeholder="For example: How does REM sleep relate to memory consolidation?"></textarea></label><button class="al12-btn" id="al12MakePrompt" type="button">Generate research prompt</button></div><div class="al12-result" id="al12AiOutput">Your prompt will appear here.</div><button class="al12-btn secondary" id="al12CopyPrompt" type="button">Copy prompt</button><div class="al12-status" id="al12AiStatus"></div>`},
+    graph:{title:"3D KNOWLEDGE GRAPH · Connected ideas",html:`<p class="al10-modal-copy">Choose a concept to reveal related fields. This is an interactive 2D concept map in this version; a true 3D graph would need a dedicated rendering library.</p><div class="al12-graph"><button class="al12-node active" data-graph="space">Astrophysics</button><button class="al12-node" data-graph="brain">Neuroscience</button><button class="al12-node" data-graph="matter">Quantum physics</button><button class="al12-node" data-graph="math">Mathematics</button><button class="al12-node" data-graph="climate">Climate</button><button class="al12-node" data-graph="life">Biology</button></div><div class="al12-result" id="al12GraphInfo">Astrophysics connects gravity, light, nuclear physics, mathematics and planetary science.</div>`},
+    observatory:{title:"GLOBAL SCIENCE OBSERVATORY · Trusted portals",html:`<p class="al10-modal-copy">A launchpad to established scientific organisations and public data portals. These are external links, not a live data feed embedded in this page.</p><div class="al12-concept"><b>Space and astronomy</b><p><a class="al12-source" href="https://science.nasa.gov/" target="_blank" rel="noopener">NASA Science ↗</a><a class="al12-source" href="https://www.esa.int/Science_Exploration" target="_blank" rel="noopener">ESA Science ↗</a><a class="al12-source" href="https://exoplanetarchive.ipac.caltech.edu/" target="_blank" rel="noopener">NASA Exoplanet Archive ↗</a></p></div><div class="al12-concept"><b>Earth and climate</b><p><a class="al12-source" href="https://climate.nasa.gov/" target="_blank" rel="noopener">NASA Climate ↗</a><a class="al12-source" href="https://www.noaa.gov/" target="_blank" rel="noopener">NOAA ↗</a></p></div><div class="al12-concept"><b>Research literature</b><p><a class="al12-source" href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">PubMed ↗</a><a class="al12-source" href="https://arxiv.org/" target="_blank" rel="noopener">arXiv ↗</a><a class="al12-source" href="https://scholar.google.com/" target="_blank" rel="noopener">Google Scholar ↗</a></p></div>`},
+    profile:{title:"ACADEMIC PROFILE · Your learning space",html:`<p class="al10-modal-copy">A small profile stored only in this browser. It is separate from your Google account and is not uploaded to Supabase.</p><div class="al12-form"><label>Display name (optional)<input id="al12ProfileName" maxlength="40" placeholder="How should your profile be labelled?"></label><label>Current science interests<input id="al12ProfileInterests" maxlength="160" placeholder="Astrophysics, neurobiology, physics…"></label><label>Learning goal<textarea id="al12ProfileGoal" maxlength="300" placeholder="What would you like to understand next?"></textarea></label><button class="al12-btn" id="al12SaveProfile" type="button">Save on this device</button></div><div class="al12-result" id="al12ProfileStatus">Your profile summary will appear here.</div>`},
+    studio:{title:"ARTICLE STUDIO PRO · Publishing workspace",html:`<p class="al10-modal-copy">The existing owner-only publishing editor is preserved. Use the button below to jump to the administrator area. Publishing still uses the existing Supabase configuration and access checks.</p><div class="al12-concept"><b>Included in the existing studio</b><p>Article title and category, summary, keywords, rich text, cover images, preview and cloud publishing controls.</p></div><button class="al12-btn" id="al12OpenStudio" type="button">Go to publishing workspace</button><div class="al12-status">The editor remains restricted to the site administrator.</div>`},
+    conference:{title:"SCIENCE CONFERENCE · Proposal planner",html:`<p class="al10-modal-copy">Draft a presentation or poster proposal. This saves a draft on this device only; it does not submit it to an actual conference.</p><div class="al12-form"><label>Presentation title<input id="al12ConfTitle" maxlength="120" placeholder="A clear, specific title"></label><label>Format<select id="al12ConfFormat"><option>Oral presentation</option><option>Scientific poster</option><option>Short science talk</option></select></label><label>Abstract<textarea id="al12ConfAbstract" maxlength="1200" placeholder="What is the question, method, main evidence and conclusion?"></textarea></label><button class="al12-btn" id="al12SaveConference" type="button">Save proposal draft</button></div><div class="al12-status" id="al12ConfStatus"></div>`},
+    experiment:{title:"EXPERIMENT BUILDER · Safe investigation planner",html:`<p class="al10-modal-copy">Plan a low-risk classroom investigation using ordinary observations or simulations. Avoid hazardous substances, heat, electricity, pressure or biological samples. Follow your teacher’s guidance.</p><div class="al12-form"><label>Research question<input id="al12ExpQuestion" maxlength="180" placeholder="Does the angle of a paper plane affect its flight distance?"></label><label>Independent variable<input id="al12ExpIndependent" maxlength="120" placeholder="The factor you deliberately change"></label><label>Dependent variable<input id="al12ExpDependent" maxlength="120" placeholder="The outcome you measure"></label><label>What will you keep the same?<textarea id="al12ExpControls" maxlength="400" placeholder="List controlled variables and how you will keep them consistent."></textarea></label><button class="al12-btn" id="al12BuildExperiment" type="button">Build investigation plan</button></div><div class="al12-result" id="al12ExpResult">Your plan will appear here.</div>`},
+    encyclopedia:{title:"SCIENCE ENCYCLOPEDIA · Quick reference",html:`<p class="al10-modal-copy">A compact starter encyclopedia. Search a concept to see a short definition.</p><div class="al12-form"><label>Find a concept<input id="al12EncyclopediaSearch" placeholder="Try: gravity, neuron, entropy…"></label></div><div class="al12-result" id="al12EncyclopediaResult">Choose or search a concept.</div><div class="al12-topics"><button class="al10-topic" data-encyclopedia="gravity">Gravity</button><button class="al10-topic" data-encyclopedia="neuron">Neuron</button><button class="al10-topic" data-encyclopedia="entropy">Entropy</button><button class="al10-topic" data-encyclopedia="evolution">Evolution</button><button class="al10-topic" data-encyclopedia="exoplanet">Exoplanet</button></div><h3 style="font-family:var(--font-serif);margin:22px 0 8px">Discovery timeline</h3><ol class="al12-list"><li><b>1543:</b> Copernicus publishes a major heliocentric model.</li><li><b>1687:</b> Newton publishes the Principia.</li><li><b>1865:</b> Maxwell presents a unified electromagnetic theory.</li><li><b>1905:</b> Einstein publishes foundational work on special relativity.</li><li><b>1920s:</b> Quantum mechanics develops through contributions from many physicists.</li><li><b>1953:</b> The DNA double-helix model is reported, building on earlier experimental work.</li><li><b>1995:</b> 51 Pegasi b, the first confirmed exoplanet orbiting a Sun-like star, is announced.</li><li><b>2015/2016:</b> LIGO observes gravitational waves; the discovery is announced in 2016.</li></ol>`},
+    community:{title:"RESEARCH COMMUNITY · Idea notebook",html:`<p class="al10-modal-copy">Start a research discussion draft, collect questions and keep notes locally. This is a private notebook prototype, not a public multi-user community yet.</p><div class="al12-form"><label>Discussion topic<input id="al12CommunityTitle" maxlength="120" placeholder="What question would you like to discuss?"></label><label>Your idea or question<textarea id="al12CommunityText" maxlength="1000" placeholder="Share your hypothesis, evidence or question…"></textarea></label><button class="al12-btn" id="al12SaveCommunity" type="button">Save to my local notebook</button></div><div class="al12-result" id="al12CommunityList">Your saved discussion drafts will appear here.</div>`}
+
+  };
+  function openModal(key){
+    const p=pages[key];if(!p)return;
+    modalTitle.textContent=p.title;modalBody.innerHTML=p.html;
+    modal.classList.add("open");document.body.style.overflow="hidden";
+    $("al10ResearchTemplate")?.addEventListener("click",()=>{
+      const template="Research question: How/why does [phenomenon] affect [system or outcome] under [conditions]?\nEvidence needed: primary study, review article, trusted scientific institution.\nLimitations: what is still uncertain?";
+      const status=$("al10TemplateStatus");
+      if(navigator.clipboard?.writeText){navigator.clipboard.writeText(template).then(()=>status.textContent="Template copied.").catch(()=>status.textContent=template)}else status.textContent=template;
+    });
+    wire12Page(key);
+  }
+  function wire12Page(key){
+    const get=id=>document.getElementById(id);
+    const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+    const load=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
+    if(key==="orion"){
+      get("al12MakePrompt")?.addEventListener("click",()=>{
+        const task=get("al12AiTask").value,topic=get("al12AiTopic").value.trim();
+        const tasks={explain:"Explain this concept step by step, define key terms, give an analogy and distinguish established facts from uncertainty.",review:"Critically analyse the supplied article: identify its claim, evidence, methods, limitations and unanswered questions.",quiz:"Create a progressive quiz with questions first and a separate answer key.",research:"Generate focused research questions, explain their significance and suggest reliable primary or institutional sources.",vocabulary:"Extract important English scientific terms and provide accurate Ukrainian translations and simple English definitions."};
+        get("al12AiOutput").textContent=`You are a careful scientific research and learning assistant. ${tasks[task]}\n\nTopic or material:\n${topic||"[Add a topic or article text]"}\n\nRequirements: do not invent sources, clearly label uncertainty, and explain technical vocabulary accurately.`;
+        get("al12AiStatus").textContent="Prompt prepared locally. No AI service has been called.";
+      });
+      get("al12CopyPrompt")?.addEventListener("click",async()=>{const t=get("al12AiOutput").textContent;try{await navigator.clipboard.writeText(t);get("al12AiStatus").textContent="Prompt copied."}catch(e){get("al12AiStatus").textContent="Clipboard access is unavailable in this browser; select and copy the prompt manually."}});
+    }
+    if(key==="graph"){
+      const descriptions={space:"Astrophysics connects gravity, light, nuclear physics, mathematics and planetary science.",brain:"Neuroscience connects biology, chemistry, psychology, medicine, computation and sleep research.",matter:"Quantum physics connects atomic structure, materials science, chemistry, information theory and mathematics.",math:"Mathematics provides tools for modelling patterns across physics, biology, economics and computer science.",climate:"Climate science connects atmospheric physics, oceanography, chemistry, ecology and data analysis.",life:"Biology connects genetics, evolution, neuroscience, ecology, chemistry and systems science."};
+      modalBody.querySelectorAll("[data-graph]").forEach(b=>b.addEventListener("click",()=>{modalBody.querySelectorAll("[data-graph]").forEach(x=>x.classList.toggle("active",x===b));get("al12GraphInfo").textContent=descriptions[b.dataset.graph]}));
+    }
+    if(key==="profile"){
+      const d=load("al12-academic-profile")||{};
+      get("al12ProfileName").value=d.name||"";get("al12ProfileInterests").value=d.interests||"";get("al12ProfileGoal").value=d.goal||"";
+      get("al12ProfileStatus").textContent=d.saved?"Profile saved on this device.":"Complete any fields you want and save locally.";
+      get("al12SaveProfile")?.addEventListener("click",()=>{const data={name:get("al12ProfileName").value.trim(),interests:get("al12ProfileInterests").value.trim(),goal:get("al12ProfileGoal").value.trim(),saved:true};const ok=store("al12-academic-profile",data);get("al12ProfileStatus").textContent=ok?`Saved on this device.\n${data.name||"Academic profile"}\nInterests: ${data.interests||"Not set"}\nGoal: ${data.goal||"Not set"}`:"Could not save in this browser."});
+    }
+    if(key==="studio")get("al12OpenStudio")?.addEventListener("click",()=>{closeModal();document.getElementById("adminPanel")?.scrollIntoView({behavior:"smooth",block:"start"});});
+    if(key==="conference"){
+      get("al12SaveConference")?.addEventListener("click",()=>{const d={title:get("al12ConfTitle").value.trim(),format:get("al12ConfFormat").value,abstract:get("al12ConfAbstract").value.trim(),date:new Date().toISOString()};if(!d.title||!d.abstract){get("al12ConfStatus").textContent="Add a title and abstract first.";return;}const list=load("al12-conference-drafts")||[];list.unshift(d);store("al12-conference-drafts",list.slice(0,10));get("al12ConfStatus").textContent="Proposal draft saved on this device. It has not been submitted to a conference."});
+    }
+    if(key==="experiment"){
+      get("al12BuildExperiment")?.addEventListener("click",()=>{const q=get("al12ExpQuestion").value.trim(),iv=get("al12ExpIndependent").value.trim(),dv=get("al12ExpDependent").value.trim(),cv=get("al12ExpControls").value.trim();if(!q||!iv||!dv){get("al12ExpResult").textContent="Add the research question, independent variable and dependent variable.";return;}get("al12ExpResult").textContent=`INVESTIGATION PLAN\nQuestion: ${q}\nIndependent variable: ${iv}\nDependent variable: ${dv}\nControlled variables: ${cv||"Specify what must stay consistent."}\n\nMethod: change only the independent variable, measure the dependent variable consistently, repeat observations where appropriate, record results and note limitations.\nSafety: use a low-risk classroom observation or simulation; ask your teacher to review the plan.`});
+    }
+    if(key==="encyclopedia"){
+      const defs={gravity:"Gravity is the interaction that causes objects with mass or energy to influence one another; in general relativity it is described through the curvature of spacetime.",neuron:"A neuron is a specialised cell that receives, processes and transmits information through electrical and chemical signalling.",entropy:"Entropy is a physical quantity related to the number of microscopic arrangements compatible with a system’s macroscopic state.",evolution:"Biological evolution is change in heritable characteristics of populations across generations.",exoplanet:"An exoplanet is a planet orbiting a star outside our Solar System."};
+      const show=q=>{const k=q.toLowerCase().trim();get("al12EncyclopediaResult").textContent=defs[k]||"No entry in this starter set. Try gravity, neuron, entropy, evolution or exoplanet.";};
+      get("al12EncyclopediaSearch")?.addEventListener("input",e=>show(e.target.value));
+      modalBody.querySelectorAll("[data-encyclopedia]").forEach(b=>b.addEventListener("click",()=>{get("al12EncyclopediaSearch").value=b.dataset.encyclopedia;show(b.dataset.encyclopedia)}));
+    }
+    if(key==="community"){
+      const render=()=>{const items=load("al12-community-notes")||[];get("al12CommunityList").textContent=items.length?items.map((x,i)=>`${i+1}. ${x.title}\n${x.text}`).join("\n\n"):"No local drafts yet."};render();
+      get("al12SaveCommunity")?.addEventListener("click",()=>{const title=get("al12CommunityTitle").value.trim(),text=get("al12CommunityText").value.trim();if(!title||!text){get("al12CommunityList").textContent="Add a topic and a note first.";return;}const items=load("al12-community-notes")||[];items.unshift({title,text,date:new Date().toISOString()});store("al12-community-notes",items.slice(0,20));render();});
+    }
+  }
+  function closeModal(){if(!modal?.classList.contains("open"))return;modal.classList.remove("open");document.body.style.overflow="";}
+  document.querySelectorAll("[data-al10-open]").forEach(b=>b.addEventListener("click",()=>openModal(b.dataset.al10Open)));
+  $("al10ModalClose")?.addEventListener("click",closeModal);
+  modal?.addEventListener("click",e=>{if(e.target===modal)closeModal()});
+  // The pre-existing feature tiles remain functional and continue to open their original labs.
+})();
+</script>
+
+
+<script>
+/* Article Library 13.0: theme, private author entry and pro editorial tools. Author login: append #author-access to the site URL, or press Ctrl+Shift+E. */
+(function(){
+ const body=document.body,themeBtn=document.getElementById('themeToggle'),themeIcon=document.getElementById('themeIcon'),themeLabel=document.getElementById('themeLabel');
+ function setTheme(t){
+   body.dataset.theme=t;
+   try{localStorage.setItem('article-library-theme',t)}catch(e){}
+   const meta=document.querySelector('meta[name="theme-color"]');
+   if(meta)meta.setAttribute('content',t==='dark'?'#05070c':'#f7f8fb');
+   if(themeIcon)themeIcon.textContent=t==='dark'?'☀':'☾';
+   if(themeLabel)themeLabel.textContent=t==='dark'?'Light mode':'Dark mode';
+   if(themeBtn){themeBtn.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme');themeBtn.setAttribute('aria-pressed',String(t==='dark'));}
+ }
+ let initialTheme='light';try{initialTheme=localStorage.getItem('article-library-theme')||'light'}catch(e){}
+ setTheme(initialTheme);themeBtn?.addEventListener('click',()=>setTheme(body.dataset.theme==='dark'?'light':'dark'));
+ const admin=document.getElementById('adminPanel');
+ function openAuthorAccess(){if(!admin)return;admin.classList.add('author-access-open');admin.scrollIntoView({behavior:'smooth',block:'center'});}
+ if(location.hash==='#author-access')openAuthorAccess();
+ document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==='e'){e.preventDefault();openAuthorAccess();}});
+ const editor=document.getElementById('articleEditor');
+ function cmd(c,v=null){if(!editor)return;editor.focus();document.execCommand(c,false,v);editor.dispatchEvent(new Event('input',{bubbles:true}));}
+ document.getElementById('textColorBtn')?.addEventListener('click',()=>{const color=prompt('Enter a colour name or HEX value (for example #245b86):','#245b86');if(color&&/^#[0-9a-f]{3,8}$/i.test(color))cmd('foreColor',color);});
+ document.getElementById('removeFormatBtn')?.addEventListener('click',()=>cmd('removeFormat'));
+ document.getElementById('alignLeftBtn')?.addEventListener('click',()=>cmd('justifyLeft'));
+ document.getElementById('alignCenterBtn')?.addEventListener('click',()=>cmd('justifyCenter'));
+ document.getElementById('alignRightBtn')?.addEventListener('click',()=>cmd('justifyRight'));
+})();
+</script>
+
+</body>
+</html>
